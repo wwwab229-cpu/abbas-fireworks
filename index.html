@@ -1,376 +1,69 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#11110f">
-  <meta name="description" content="Discover Abbas Fireworks — an event-organizing company bringing thoughtful planning, atmosphere and memorable celebrations together.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Abbas Fireworks | Events, thoughtfully brought together">
-  <meta property="og:description" content="A considered approach to events, celebrations and the moments that bring people together.">
-  <title>Abbas Fireworks | Events & Celebrations</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg:#11110f; --surface:#191916; --surface-2:#22211d;
-      --paper:#f2eee6; --muted:#aaa69c; --gold:#c7a66a; --gold-soft:#8e754d;
-      --line:rgba(242,238,230,.13); --serif:"Playfair Display",Georgia,serif;
-      --sans:"DM Sans",Arial,sans-serif; --gutter:clamp(22px,6vw,88px);
-      --ease:cubic-bezier(.2,.72,.18,1);
-    }
-    *,*::before,*::after{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:86px;-webkit-text-size-adjust:100%}
-    body{margin:0;background:var(--bg);color:var(--paper);font-family:var(--sans);font-weight:300;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-    body.menu-open{overflow:hidden}
-    a{color:inherit;text-decoration:none}
-    button{font:inherit}
-    img,svg{display:block;max-width:100%}
-    ::selection{background:var(--gold);color:var(--bg)}
-    :focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-    .skip{position:absolute;top:10px;left:-9999px;z-index:1000;padding:10px 16px;background:var(--gold);color:var(--bg)}
-    .skip:focus{left:10px}
-    .progress{position:fixed;inset:0 auto auto 0;height:2px;width:0;background:var(--gold);z-index:120;transform-origin:left}
-    .site-header{position:fixed;inset:0 0 auto;z-index:100;padding:22px var(--gutter);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid transparent;transition:padding .45s var(--ease),background .45s var(--ease),border-color .45s var(--ease)}
-    .site-header.scrolled{padding-top:13px;padding-bottom:13px;background:rgba(17,17,15,.91);backdrop-filter:blur(14px);border-color:var(--line)}
-    .wordmark{font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
-    .wordmark span{color:var(--gold)}
-    .nav-links{display:flex;align-items:center;gap:clamp(18px,3vw,42px);list-style:none;margin:0;padding:0}
-    .nav-links a{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);transition:color .25s}
-    .nav-links a:hover{color:var(--paper)}
-    .nav-contact{color:var(--gold)!important}
-    .menu-toggle{display:none;width:44px;height:44px;border:1px solid var(--line);background:transparent;color:var(--paper);cursor:pointer}
-    .menu-toggle span{display:block;width:17px;height:1px;background:currentColor;margin:5px auto;transition:transform .3s,opacity .3s}
-    .site-header.menu-open .menu-toggle span:first-child{transform:translateY(3px) rotate(45deg)}
-    .site-header.menu-open .menu-toggle span:last-child{transform:translateY(-3px) rotate(-45deg)}
-    .hero{min-height:100svh;position:relative;display:flex;align-items:flex-end;padding:170px var(--gutter) clamp(78px,12vh,132px);overflow:hidden;isolation:isolate}
-    .hero-bg{position:absolute;inset:0;z-index:-3;background:radial-gradient(ellipse at 76% 35%,rgba(199,166,106,.17),transparent 36%),radial-gradient(ellipse at 12% 85%,rgba(109,82,47,.17),transparent 35%),linear-gradient(135deg,#171713 0%,#11110f 54%,#1d1b16 100%)}
-    .hero-glow{position:absolute;z-index:-2;width:min(70vw,820px);aspect-ratio:1;right:-12%;top:4%;border:1px solid rgba(199,166,106,.24);border-radius:50%;box-shadow:0 0 100px rgba(199,166,106,.06),inset 0 0 90px rgba(199,166,106,.04)}
-    .hero-glow:before,.hero-glow:after{content:"";position:absolute;border:1px solid rgba(242,238,230,.11);border-radius:50%;inset:12%}
-    .hero-glow:after{inset:25%;border-color:rgba(199,166,106,.19)}
-    .hero-orbit{position:absolute;width:7px;height:7px;right:22%;top:27%;border-radius:50%;background:var(--gold);box-shadow:0 0 26px 8px rgba(199,166,106,.25)}
-    .hero-copy{width:min(900px,100%);position:relative}
-    .eyebrow{display:flex;align-items:center;gap:14px;margin:0 0 28px;color:var(--gold);font-size:10px;letter-spacing:.28em;text-transform:uppercase}
-    .eyebrow:before{content:"";width:38px;height:1px;background:var(--gold)}
-    h1,h2,h3,p{margin-top:0}
-    h1{max-width:950px;margin-bottom:26px;font:400 clamp(54px,9.5vw,132px)/.99 var(--serif);letter-spacing:-.045em}
-    h1 em,h2 em{font-weight:400;color:var(--gold);font-style:italic}
-    .hero-intro{max-width:520px;color:var(--muted);font-size:clamp(15px,1.5vw,18px);line-height:1.9;margin-bottom:38px}
-    .text-link{display:inline-flex;align-items:center;gap:16px;color:var(--paper);font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding-bottom:9px;border-bottom:1px solid var(--gold-soft);transition:gap .3s,color .3s}
-    .text-link:hover{gap:24px;color:var(--gold)}
-    .text-link b{font-size:17px;font-weight:300;color:var(--gold)}
-    .hero-index{position:absolute;right:var(--gutter);bottom:clamp(78px,12vh,132px);display:flex;align-items:center;gap:14px;color:var(--muted);font-size:9px;letter-spacing:.2em;text-transform:uppercase}
-    .hero-index:before{content:"";width:54px;height:1px;background:var(--gold-soft)}
-    .section{padding:clamp(96px,14vw,180px) var(--gutter);position:relative}
-    .container{max-width:1240px;margin:0 auto}
-    .section-label{margin:0 0 22px;color:var(--gold);font-size:10px;letter-spacing:.27em;text-transform:uppercase}
-    h2{font:400 clamp(39px,6vw,78px)/1.08 var(--serif);letter-spacing:-.03em;margin-bottom:25px}
-    .lead{max-width:650px;color:var(--muted);font-size:clamp(15px,1.35vw,18px);line-height:1.9}
-    .intro-grid{display:grid;grid-template-columns:1fr .92fr;gap:clamp(48px,9vw,140px);align-items:center}
-    .visual-panel{position:relative;min-height:590px;overflow:hidden;background:linear-gradient(145deg,#28251f,#151512 68%);isolation:isolate}
-    .visual-panel:before{content:"";position:absolute;width:75%;aspect-ratio:1;border:1px solid rgba(199,166,106,.38);border-radius:50%;left:12%;top:11%;box-shadow:0 0 100px rgba(199,166,106,.08)}
-    .visual-panel:after{content:"";position:absolute;width:48%;aspect-ratio:1;border:1px solid rgba(242,238,230,.18);border-radius:50%;left:26%;top:25%;background:radial-gradient(circle at 50% 50%,rgba(199,166,106,.23),transparent 68%)}
-    .panel-orb{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--gold);top:27%;left:69%;box-shadow:0 0 35px 10px rgba(199,166,106,.28)}
-    .panel-caption{position:absolute;z-index:2;left:28px;right:28px;bottom:24px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:9px;letter-spacing:.2em;text-transform:uppercase}
-    .intro-copy h2{max-width:600px}
-    .intro-copy .lead{margin-bottom:28px}
-    .thin-rule{height:1px;background:var(--line);margin-top:36px}
-    .approach{background:var(--surface)}
-    .approach-head{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:70px}
-    .approach-head h2{max-width:620px;margin-bottom:0}
-    .approach-head .lead{max-width:330px}
-    .steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-    .step{padding:34px 32px 40px 0;min-height:270px}
-    .step+.step{border-left:1px solid var(--line);padding-left:32px}
-    .step-no{font:italic 22px var(--serif);color:var(--gold)}
-    .step h3{font:400 clamp(25px,3vw,36px) var(--serif);margin:28px 0 14px}
-    .step p{max-width:300px;color:var(--muted);font-size:14px;line-height:1.85;margin:0}
-    .moments-head{max-width:760px;margin-bottom:56px}
-    .moments-grid{display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:300px 300px;gap:16px}
-    .moment{position:relative;overflow:hidden;background:#24221d;isolation:isolate}
-    .moment:first-child{grid-row:span 2}
-    .moment:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(199,166,106,.22),transparent 42%),linear-gradient(140deg,#393126,#171613 66%)}
-    .moment:nth-child(2):before{background:radial-gradient(ellipse at 65% 28%,rgba(199,166,106,.27),transparent 36%),linear-gradient(135deg,#27241e,#11110f)}
-    .moment:nth-child(3):before{background:radial-gradient(ellipse at 25% 65%,rgba(164,123,67,.2),transparent 40%),linear-gradient(45deg,#151512,#302a20)}
-    .moment:after{content:"";position:absolute;width:70%;aspect-ratio:1;border:1px solid rgba(199,166,106,.35);border-radius:50%;left:15%;top:12%;transition:transform 1s var(--ease)}
-    .moment:nth-child(2):after{width:48%;left:26%;top:20%}
-    .moment:nth-child(3):after{width:56%;left:22%;top:17%}
-    .moment:hover:after{transform:scale(1.08) rotate(12deg)}
-    .moment-inner{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;padding:26px;z-index:2;gap:15px;background:linear-gradient(0deg,rgba(10,10,9,.78),transparent 55%)}
-    .moment small{display:block;color:var(--gold);font-size:9px;letter-spacing:.23em;text-transform:uppercase;margin-bottom:7px}
-    .moment h3{font:400 clamp(22px,2.7vw,34px) var(--serif);margin:0}
-    .moment-mark{color:rgba(242,238,230,.55);font:italic 24px var(--serif)}
-    .statement{background:var(--surface-2);text-align:center}
-    .statement .container{max-width:920px}
-    .statement h2{font-size:clamp(36px,6vw,76px)}
-    .statement .lead{margin:0 auto}
-    .values{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(50px,9vw,130px);align-items:start}
-    .value-list{border-top:1px solid var(--line)}
-    .value-row{display:grid;grid-template-columns:60px 1fr;gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}
-    .value-row span{font:italic 20px var(--serif);color:var(--gold)}
-    .value-row h3{font:400 25px var(--serif);margin:0 0 5px}
-    .value-row p{color:var(--muted);font-size:14px;margin:0;max-width:500px}
-    .contact{background:linear-gradient(135deg,#1d1b16,#11110f 65%)}
-    .contact-grid{display:grid;grid-template-columns:1fr .7fr;gap:60px;align-items:end}
-    .contact h2{max-width:760px}
-    .contact-side{border-top:1px solid var(--line);padding-top:24px}
-    .contact-side p{color:var(--muted);font-size:14px;margin-bottom:18px}
-    .whatsapp-link{display:none;align-items:center;gap:12px;color:var(--gold);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding-bottom:12px;border-bottom:1px solid var(--gold-soft);width:max-content;max-width:100%}
-    .whatsapp-link svg{width:19px;height:19px;fill:currentColor}
-    .contact-pending{color:var(--muted);font-size:12px}
-    footer{padding:32px var(--gutter) 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--muted);font-size:10px;letter-spacing:.08em}
-    footer .wordmark{color:var(--paper)}
-    .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-    .reveal.visible{opacity:1;transform:none}
-    .delay-1{transition-delay:.12s}.delay-2{transition-delay:.24s}.delay-3{transition-delay:.36s}
-    @media(max-width:900px){
-      .intro-grid,.values{grid-template-columns:1fr;gap:45px}
-      .visual-panel{min-height:460px}
-      .approach-head{display:block}.approach-head .lead{margin-top:24px}
-      .contact-grid{grid-template-columns:1fr;gap:38px}
-    }
-    @media(max-width:700px){
-      .site-header{padding:14px 20px}
-      .site-header.scrolled{padding:10px 20px}
-      .menu-toggle{display:block;position:relative;z-index:102}
-      .nav-links{position:fixed;inset:0;background:rgba(17,17,15,.98);backdrop-filter:blur(16px);display:flex;flex-direction:column;justify-content:center;gap:28px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility .3s}
-      .site-header.menu-open .nav-links{opacity:1;visibility:visible;pointer-events:auto}
-      .nav-links a{font-size:13px;letter-spacing:.22em}
-      .hero{min-height:90svh;padding:145px 22px 84px}
-      .hero-glow{width:110vw;right:-55%;top:8%}
-      .hero-index{display:none}
-      .eyebrow{font-size:9px;letter-spacing:.2em}
-      h1{font-size:clamp(51px,13vw,82px)}
-      .section{padding:90px 22px}
-      .visual-panel{min-height:390px}
-      .approach-head{margin-bottom:42px}
-      .steps{grid-template-columns:1fr}
-      .step{min-height:0;padding:26px 0 30px}
-      .step+.step{border-left:0;border-top:1px solid var(--line);padding-left:0}
-      .step h3{margin:14px 0 8px}
-      .moments-grid{grid-template-columns:1fr;grid-template-rows:320px 230px 230px}
-      .moment:first-child{grid-row:auto}
-      .moment-inner{padding:20px}
-      .value-row{grid-template-columns:40px 1fr;gap:14px}
-      .contact-grid{gap:28px}
-      footer{padding:26px 22px 32px;align-items:flex-start;flex-direction:column}
-    }
-    @media(prefers-reduced-motion:reduce){
-      html{scroll-behavior:auto}
-      *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
-      .reveal{opacity:1;transform:none}
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10100e">
+<meta name="description" content="Abbas Fireworks — established in 1990. Premium imported and locally produced fireworks, wholesale and retail supply, white-label services and nationwide delivery across Pakistan.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Abbas Fireworks | Premium Products. Nationwide Supply.">
+<meta property="og:description" content="Our own production setup, imported and local products, wholesale, retail and white-label supply across Pakistan. Established 1990.">
+<title>Abbas Fireworks | Premium Fireworks Since 1990</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#10100e;--panel:#181815;--panel2:#22211c;--paper:#f3efe7;--muted:#aaa69c;--gold:#c9a86b;--gold2:#8d754e;--line:rgba(243,239,231,.13);--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;--gutter:clamp(22px,6vw,88px);--ease:cubic-bezier(.2,.72,.18,1)}
+*,*:before,*:after{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--paper);font:300 15px/1.75 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}body.menu-open{overflow:hidden}a{color:inherit;text-decoration:none}button{font:inherit}img{display:block;max-width:100%}::selection{background:var(--gold);color:var(--bg)}:focus-visible{outline:2px solid var(--gold);outline-offset:4px}.skip{position:absolute;left:-9999px;top:10px;background:var(--gold);color:#111;padding:10px;z-index:300}.skip:focus{left:10px}.progress{position:fixed;z-index:250;inset:0 auto auto 0;width:0;height:2px;background:var(--gold)}
+.header{position:fixed;z-index:200;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:20px var(--gutter);border-bottom:1px solid transparent;transition:.35s}.header.scrolled{padding-top:12px;padding-bottom:12px;background:rgba(16,16,14,.92);backdrop-filter:blur(14px);border-color:var(--line)}.brand{font-size:13px;letter-spacing:.2em;font-weight:700;white-space:nowrap}.brand span{color:var(--gold)}.nav{display:flex;gap:clamp(15px,2.6vw,36px);align-items:center;list-style:none;padding:0;margin:0}.nav a{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);transition:color .2s}.nav a:hover,.nav .nav-cta{color:var(--gold)}.menu{display:none;width:44px;height:44px;border:1px solid var(--line);background:none;color:var(--paper)}.menu span{display:block;width:18px;height:1px;background:currentColor;margin:5px auto;transition:.25s}
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;isolation:isolate;overflow:hidden;padding:160px var(--gutter) 110px}.hero-bg{position:absolute;inset:0;z-index:-3;background:radial-gradient(ellipse at 75% 38%,rgba(201,168,107,.2),transparent 34%),radial-gradient(ellipse at 12% 85%,rgba(120,82,37,.16),transparent 38%),linear-gradient(125deg,#191914,#10100e 62%,#211d16)}.hero-ring{position:absolute;z-index:-2;width:min(72vw,850px);aspect-ratio:1;right:-13%;top:4%;border:1px solid rgba(201,168,107,.24);border-radius:50%;box-shadow:inset 0 0 100px rgba(201,168,107,.04),0 0 100px rgba(201,168,107,.05)}.hero-ring:before,.hero-ring:after{content:"";position:absolute;inset:13%;border:1px solid rgba(243,239,231,.12);border-radius:50%}.hero-ring:after{inset:27%;border-color:rgba(201,168,107,.2)}.hero-dot{position:absolute;top:26%;right:22%;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 30px 9px rgba(201,168,107,.25)}.hero-copy{max-width:940px;position:relative}.eyebrow,.label{color:var(--gold);font-size:10px;letter-spacing:.25em;text-transform:uppercase}.eyebrow{display:flex;gap:13px;align-items:center;margin-bottom:25px}.eyebrow:before{content:"";width:36px;height:1px;background:var(--gold)}h1,h2,h3,p{margin-top:0}h1{font:400 clamp(58px,9.2vw,126px)/.98 var(--serif);letter-spacing:-.045em;margin-bottom:25px}h1 em,h2 em{color:var(--gold);font-weight:400}.hero-desc{max-width:560px;color:#c1bcb1;font-size:clamp(15px,1.5vw,18px);margin-bottom:34px}.actions{display:flex;gap:14px;flex-wrap:wrap}.button{display:inline-flex;align-items:center;justify-content:center;gap:13px;min-height:49px;padding:0 22px;border:1px solid var(--gold2);font-size:10px;letter-spacing:.16em;text-transform:uppercase;transition:.25s}.button.primary{background:var(--gold);border-color:var(--gold);color:#15130f}.button:hover{transform:translateY(-3px);background:var(--paper);border-color:var(--paper);color:#111}.hero-meta{position:absolute;right:var(--gutter);bottom:44px;color:var(--muted);font-size:9px;letter-spacing:.18em;text-transform:uppercase}
+.section{padding:clamp(88px,12vw,160px) var(--gutter);position:relative}.container{max-width:1240px;margin:auto}.label{margin-bottom:20px}.section h2{font:400 clamp(40px,6vw,76px)/1.08 var(--serif);letter-spacing:-.03em;margin-bottom:24px}.lead{max-width:670px;color:var(--muted);font-size:clamp(15px,1.3vw,18px);line-height:1.9}.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(48px,9vw,130px);align-items:center}.heritage-art{min-height:500px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,rgba(201,168,107,.22),transparent 45%),linear-gradient(145deg,#302a20,#151512 72%)}.heritage-art:before,.heritage-art:after{content:"";position:absolute;width:72%;aspect-ratio:1;left:14%;top:12%;border:1px solid rgba(201,168,107,.42);border-radius:50%}.heritage-art:after{inset:24%;width:52%;border-color:rgba(243,239,231,.2)}.heritage-year{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:2}.heritage-year strong{font:400 clamp(65px,9vw,110px)/1 var(--serif);color:var(--gold)}.heritage-year span{font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin-top:12px}.facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:45px}.fact{padding:22px 18px 22px 0}.fact+.fact{border-left:1px solid var(--line);padding-left:22px}.fact strong{display:block;font:400 clamp(29px,3vw,42px) var(--serif);color:var(--gold)}.fact span{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.capabilities{background:var(--panel)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:55px}.section-head .lead{max-width:390px}.cap-grid{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}.cap{min-height:220px;padding:30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .3s}.cap:hover{background:rgba(201,168,107,.055)}.cap-num{color:var(--gold);font:italic 20px var(--serif)}.cap h3{font:400 clamp(25px,3vw,35px) var(--serif);margin:23px 0 10px}.cap p{color:var(--muted);font-size:14px;max-width:430px;margin:0}
+.gallery{background:var(--bg)}.gallery-intro{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:42px}.gallery-intro .lead{max-width:430px}.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}.filter{border:1px solid var(--line);background:transparent;color:var(--muted);padding:9px 14px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:.2s}.filter[aria-pressed=true],.filter:hover{background:var(--gold);border-color:var(--gold);color:#15130f}.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.product-card{min-width:0;position:relative;background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:transform .35s,border-color .35s}.product-card:hover{transform:translateY(-5px);border-color:rgba(201,168,107,.55)}.product-image{height:clamp(190px,24vw,310px);position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(201,168,107,.15),transparent 58%),linear-gradient(145deg,#29271f,#151512)}.product-image img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.product-image .placeholder{padding:20px;text-align:center;color:rgba(243,239,231,.5);font-size:9px;letter-spacing:.18em;text-transform:uppercase}.product-image .placeholder:before{content:"✳";display:block;font-size:42px;color:var(--gold);opacity:.7;margin-bottom:10px}.product-info{padding:19px 20px 22px}.product-info small{color:var(--gold);font-size:9px;letter-spacing:.18em;text-transform:uppercase}.product-info h3{font:400 24px var(--serif);margin:7px 0 5px}.product-info p{font-size:12px;color:var(--muted);margin:0}.gallery-note{font-size:11px;color:var(--muted);margin-top:22px}
+.supply{background:var(--panel2)}.supply-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(45px,8vw,110px);align-items:center}.supply-visual{min-height:470px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 30%,rgba(201,168,107,.2),transparent 35%),linear-gradient(135deg,#29251e,#121210)}.supply-visual:before{content:"";position:absolute;width:65%;aspect-ratio:1;left:18%;top:16%;border:1px solid rgba(201,168,107,.35);transform:rotate(45deg)}.supply-visual:after{content:"";position:absolute;width:42%;aspect-ratio:1;left:29%;top:27%;border:1px solid rgba(243,239,231,.17);transform:rotate(45deg)}.supply-stamp{position:absolute;bottom:26px;left:26px;z-index:2;color:var(--gold);font-size:9px;letter-spacing:.2em;text-transform:uppercase}.supply-list{margin:32px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}.supply-list li{padding:15px 0;border-bottom:1px solid var(--line);display:flex;gap:15px;align-items:center;color:var(--paper);font-size:14px}.supply-list li:before{content:"↗";color:var(--gold)}
+.credibility{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}.credential{background:var(--bg);padding:30px}.credential strong{display:block;font:400 clamp(32px,4vw,52px) var(--serif);color:var(--gold);margin-bottom:8px}.credential span{color:var(--muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.contact{background:linear-gradient(125deg,#262116,#11110e 65%)}.contact-grid{display:grid;grid-template-columns:1fr .7fr;gap:55px;align-items:end}.contact h2{max-width:760px}.contact-side{border-top:1px solid var(--line);padding-top:24px}.contact-side p{color:var(--muted);font-size:14px}.wa{display:none;align-items:center;gap:12px;color:var(--gold);font-size:11px;letter-spacing:.15em;text-transform:uppercase;border-bottom:1px solid var(--gold2);padding-bottom:12px}.wa svg{width:20px;height:20px;fill:currentColor}.contact-pending{font-size:11px!important}
+footer{border-top:1px solid var(--line);padding:30px var(--gutter) 36px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--muted);font-size:10px}footer .brand{color:var(--paper)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal.visible{opacity:1;transform:none}.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+@media(max-width:900px){.split,.supply-grid{grid-template-columns:1fr;gap:42px}.heritage-art,.supply-visual{min-height:390px}.section-head,.gallery-intro{display:block}.section-head .lead,.gallery-intro .lead{margin-top:18px}.contact-grid{grid-template-columns:1fr}.product-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.header{padding:12px 20px}.header.scrolled{padding:9px 20px}.menu{display:block;position:relative;z-index:202}.nav{position:fixed;inset:0;background:rgba(16,16,14,.98);backdrop-filter:blur(16px);display:flex;flex-direction:column;justify-content:center;gap:27px;opacity:0;visibility:hidden;pointer-events:none;transition:.25s}.header.menu-open .nav{opacity:1;visibility:visible;pointer-events:auto}.nav a{font-size:13px}.header.menu-open .menu span:first-child{transform:translateY(3px) rotate(45deg)}.header.menu-open .menu span:last-child{transform:translateY(-3px) rotate(-45deg)}.hero{min-height:88svh;padding:140px 22px 100px}.hero-ring{width:110vw;right:-55%;top:8%}h1{font-size:clamp(54px,13vw,82px)}.hero-meta{display:none}.section{padding:84px 22px}.heritage-art,.supply-visual{min-height:320px}.facts{grid-template-columns:1fr}.fact{padding:16px 0}.fact+.fact{border-left:0;border-top:1px solid var(--line);padding-left:0}.cap-grid{grid-template-columns:1fr}.cap{min-height:0;padding:25px}.cap h3{margin:14px 0 7px}.product-grid{grid-template-columns:1fr 1fr;gap:9px}.product-image{height:180px}.product-info{padding:14px}.product-info h3{font-size:20px}.product-info p{font-size:11px}.filter{padding:8px 10px;font-size:8px}.credibility{grid-template-columns:1fr}.credential{padding:22px}.contact-grid{gap:28px}footer{padding:24px 22px 30px;align-items:flex-start;flex-direction:column}}
+@media(max-width:390px){.product-grid{grid-template-columns:1fr}.product-image{height:230px}.actions .button{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <div class="progress" id="progress" aria-hidden="true"></div>
-  <header class="site-header" id="header">
-    <a class="wordmark" href="#top" aria-label="Abbas Fireworks home">ABBAS <span>FIREWORKS</span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
-    <nav aria-label="Main navigation">
-      <ul class="nav-links" id="navigation">
-        <li><a href="#about">Our Story</a></li>
-        <li><a href="#approach">Our Approach</a></li>
-        <li><a href="#moments">The Experience</a></li>
-        <li><a href="#values">What Matters</a></li>
-        <li><a class="nav-contact" href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+<a class="skip" href="#main">Skip to content</a><div class="progress" id="progress"></div>
+<header class="header" id="header"><a class="brand" href="#top">ABBAS <span>FIREWORKS</span></a><button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="nav"><span></span><span></span></button><nav aria-label="Main navigation"><ul class="nav" id="nav"><li><a href="#about">Our Story</a></li><li><a href="#capabilities">What We Do</a></li><li><a href="#products">Products</a></li><li><a href="#supply">Our Supply</a></li><li><a class="nav-cta" href="#contact">Contact</a></li></ul></nav></header>
+<main id="main">
+<section class="hero" id="top"><div class="hero-bg"></div><div class="hero-ring"></div><div class="hero-dot"></div><div class="hero-copy"><p class="eyebrow reveal">Established 1990 · Abbas Fireworks</p><h1 class="reveal d1">Quality that<br><em>lights up</em> every occasion.</h1><p class="hero-desc reveal d2">Premium fireworks, trusted supply and our own production setup. From individual purchases to large-scale wholesale and white-label requirements — serving customers across Pakistan.</p><div class="actions reveal d3"><a class="button primary" href="#products">Explore Products <span>↗</span></a><a class="button" href="#contact">Business Enquiries</a></div></div><div class="hero-meta">Over three decades of experience · Pakistan</div></section>
 
-  <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-orbit" aria-hidden="true"></div>
-      <div class="hero-copy">
-        <p class="eyebrow reveal">Abbas Fireworks · Events & Celebrations</p>
-        <h1 id="hero-title" class="reveal delay-1">Moments made<br><em>meaningful.</em></h1>
-        <p class="hero-intro reveal delay-2">Thoughtful event organizing, considered details and a welcoming approach to bringing people together.</p>
-        <a class="text-link reveal delay-3" href="#about">Discover Abbas <b aria-hidden="true">↘</b></a>
-      </div>
-      <div class="hero-index" aria-hidden="true">A considered approach to every occasion</div>
-    </section>
+<section class="section" id="about"><div class="container split"><div class="heritage-art reveal" role="img" aria-label="Abbas Fireworks heritage, established in 1990"><div class="heritage-year"><strong>1990</strong><span>Our foundation</span></div></div><div><p class="label reveal">Our story · Since 1990</p><h2 class="reveal d1">Built on quality.<br><em>Driven by experience.</em></h2><p class="lead reveal d2">For more than three decades, Abbas Fireworks has been building its place in the fireworks trade through product quality, production capability and supply experience. We work with both imported and locally produced products, backed by our own production setup.</p><p class="lead reveal d3">From retail customers to wholesale buyers and large-scale requirements, our focus is on dependable products and supply across Pakistan.</p><div class="facts reveal d3"><div class="fact"><strong>1990</strong><span>Year established</span></div><div class="fact"><strong>50+</strong><span>Company members</span></div><div class="fact"><strong>67/90</strong><span>License number</span></div></div></div></div></section>
 
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="container intro-grid">
-        <div class="visual-panel reveal" role="img" aria-label="Abstract golden rings representing a gathering of moments">
-          <span class="panel-orb" aria-hidden="true"></span>
-          <div class="panel-caption"><span>Abbas Fireworks</span><span>Events · People · Moments</span></div>
-        </div>
-        <div class="intro-copy">
-          <p class="section-label reveal">A little about us</p>
-          <h2 id="about-title" class="reveal delay-1">Every occasion has a story <em>worth bringing to life.</em></h2>
-          <p class="lead reveal delay-2">Abbas Fireworks is an event-organizing company with a focus on bringing occasions and celebrations together. This is a place to discover the company, understand its approach and explore its work.</p>
-          <p class="lead reveal delay-3">We believe the best experiences feel considered from the first detail to the final moment.</p>
-          <div class="thin-rule reveal"></div>
-        </div>
-      </div>
-    </section>
+<section class="section capabilities" id="capabilities"><div class="container"><div class="section-head"><div><p class="label reveal">What we do</p><h2 class="reveal d1">One company.<br><em>Multiple capabilities.</em></h2></div><p class="lead reveal d2">A flexible business setup serving different customer needs — from individual product purchases to business supply and custom-brand requirements.</p></div><div class="cap-grid"><article class="cap reveal"><span class="cap-num">01</span><h3>Own Production Setup</h3><p>Our own production setup supports our product range and gives us an additional capability beyond sourcing and distribution.</p></article><article class="cap reveal d1"><span class="cap-num">02</span><h3>Imported & Local Products</h3><p>A product offering that includes both imported items and locally produced products.</p></article><article class="cap reveal"><span class="cap-num">03</span><h3>Wholesale Supply</h3><p>Wholesale supply for business buyers, resellers and larger-volume requirements.</p></article><article class="cap reveal d1"><span class="cap-num">04</span><h3>Retail Sales</h3><p>Retail availability for customers looking to explore and purchase products in suitable quantities.</p></article><article class="cap reveal"><span class="cap-num">05</span><h3>White-Label Services</h3><p>White-label product arrangements for businesses seeking products under their own brand identity. Details can be discussed according to requirements.</p></article><article class="cap reveal d1"><span class="cap-num">06</span><h3>Large-Scale Requirements</h3><p>Supply coordination for larger orders and high-volume business requirements, subject to product and order details.</p></article></div></div></section>
 
-    <section class="section approach" id="approach" aria-labelledby="approach-title">
-      <div class="container">
-        <div class="approach-head">
-          <div>
-            <p class="section-label reveal">How we think</p>
-            <h2 id="approach-title" class="reveal delay-1">A thoughtful approach,<br><em>from start to finish.</em></h2>
-          </div>
-          <p class="lead reveal delay-2">Good events are shaped by more than a single moment. Care, clarity and attention to detail make the whole experience feel connected.</p>
-        </div>
-        <div class="steps">
-          <article class="step reveal">
-            <span class="step-no">01</span>
-            <h3>Understand</h3>
-            <p>Start with the occasion, the people and the feeling the experience should create.</p>
-          </article>
-          <article class="step reveal delay-1">
-            <span class="step-no">02</span>
-            <h3>Bring it together</h3>
-            <p>Keep the details connected through thoughtful preparation and clear coordination.</p>
-          </article>
-          <article class="step reveal delay-2">
-            <span class="step-no">03</span>
-            <h3>Make it memorable</h3>
-            <p>Give every part of the occasion the attention it deserves, so people can enjoy being there.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+<section class="section gallery" id="products"><div class="container"><div class="gallery-intro"><div><p class="label reveal">Product showcase</p><h2 class="reveal d1">Explore our <em>products.</em></h2></div><p class="lead reveal d2">A dedicated space for the Abbas Fireworks product collection. Product photographs and exact names can be added as the approved catalogue is supplied.</p></div><div class="filters reveal" role="group" aria-label="Filter product gallery"><button class="filter" data-filter="all" aria-pressed="true">All products</button><button class="filter" data-filter="local" aria-pressed="false">Local production</button><button class="filter" data-filter="imported" aria-pressed="false">Imported</button><button class="filter" data-filter="featured" aria-pressed="false">Featured</button></div><div class="product-grid" id="productGrid">
+<article class="product-card reveal" data-category="local featured"><div class="product-image"><div class="placeholder">Product photograph to be added</div></div><div class="product-info"><small>Local production · Featured</small><h3>Product Collection</h3><p>Abbas locally produced range</p></div></article>
+<article class="product-card reveal d1" data-category="imported"><div class="product-image"><div class="placeholder">Product photograph to be added</div></div><div class="product-info"><small>Imported collection</small><h3>Imported Range</h3><p>Selected imported products</p></div></article>
+<article class="product-card reveal d2" data-category="local"><div class="product-image"><div class="placeholder">Product photograph to be added</div></div><div class="product-info"><small>Local production</small><h3>Production Range</h3><p>Products from our own setup</p></div></article>
+<article class="product-card reveal" data-category="imported featured"><div class="product-image"><div class="placeholder">Product photograph to be added</div></div><div class="product-info"><small>Imported · Featured</small><h3>Selected Collection</h3><p>Imported product selection</p></div></article>
+<article class="product-card reveal d1" data-category="local"><div class="product-image"><div class="placeholder">Product photograph to be added</div></div><div class="product-info"><small>Local production</small><h3>Made In-House</h3><p>Locally produced selection</p></div></article>
+<article class="product-card reveal d2" data-category="imported"><div class="product-image"><div class="placeholder">Product photograph to be added</div></div><div class="product-info"><small>Imported collection</small><h3>Imported Selection</h3><p>Explore our imported range</p></div></article>
+</div><p class="gallery-note">Product images, names and descriptions are placeholders until Abbas supplies the approved product catalogue. No stock imagery is presented as actual company inventory.</p></div></section>
 
-    <section class="section" id="moments" aria-labelledby="moments-title">
-      <div class="container">
-        <div class="moments-head">
-          <p class="section-label reveal">The experience</p>
-          <h2 id="moments-title" class="reveal delay-1">It is always about<br><em>the moments between us.</em></h2>
-          <p class="lead reveal delay-2">Every gathering has its own atmosphere. The details may change, but the feeling of being part of something special stays with us.</p>
-        </div>
-        <div class="moments-grid">
-          <article class="moment reveal">
-            <div class="moment-inner"><div><small>01 · The setting</small><h3>Space to come together</h3></div><span class="moment-mark">I</span></div>
-          </article>
-          <article class="moment reveal delay-1">
-            <div class="moment-inner"><div><small>02 · The details</small><h3>Thought in every detail</h3></div><span class="moment-mark">II</span></div>
-          </article>
-          <article class="moment reveal delay-2">
-            <div class="moment-inner"><div><small>03 · The memories</small><h3>Moments to remember</h3></div><span class="moment-mark">III</span></div>
-          </article>
-        </div>
-      </div>
-    </section>
+<section class="section supply" id="supply"><div class="container supply-grid"><div class="supply-visual reveal"><span class="supply-stamp">Wholesale · Retail · White Label</span></div><div><p class="label reveal">Supply & distribution</p><h2 class="reveal d1">From our setup<br><em>to all of Pakistan.</em></h2><p class="lead reveal d2">Whether the requirement is a retail purchase, a wholesale order, a white-label arrangement or a larger-scale supply request, Abbas Fireworks is structured to serve different business needs.</p><ul class="supply-list reveal d3"><li>Nationwide delivery across Pakistan</li><li>Wholesale and bulk order enquiries</li><li>Retail product enquiries</li><li>White-label business arrangements</li><li>Imported and locally produced products</li></ul></div></div></section>
 
-    <section class="section statement" aria-labelledby="statement-title">
-      <div class="container">
-        <p class="section-label reveal">Our point of view</p>
-        <h2 id="statement-title" class="reveal delay-1">“The smallest details can shape <em>the biggest memories.</em>”</h2>
-        <p class="lead reveal delay-2">We value the thought behind the experience just as much as the moment everyone comes together.</p>
-      </div>
-    </section>
+<section class="section"><div class="container"><div class="section-head"><div><p class="label reveal">Company at a glance</p><h2 class="reveal d1">Experience you can <em>trace.</em></h2></div><p class="lead reveal d2">A long-standing business foundation, a sizeable team and an established licensed operation.</p></div><div class="credibility"><div class="credential reveal"><strong>1990</strong><span>Founded</span></div><div class="credential reveal d1"><strong>67/90</strong><span>License number</span></div><div class="credential reveal d2"><strong>50+</strong><span>Members</span></div></div></div></section>
 
-    <section class="section" id="values" aria-labelledby="values-title">
-      <div class="container values">
-        <div>
-          <p class="section-label reveal">What matters to us</p>
-          <h2 id="values-title" class="reveal delay-1">The principles behind <em>the work.</em></h2>
-          <p class="lead reveal delay-2">A dependable experience starts with a dependable approach.</p>
-        </div>
-        <div class="value-list">
-          <article class="value-row reveal"><span>01</span><div><h3>Care</h3><p>Respect for the occasion, the people and the details that make it personal.</p></div></article>
-          <article class="value-row reveal delay-1"><span>02</span><div><h3>Clarity</h3><p>Clear communication and a considered approach at every stage.</p></div></article>
-          <article class="value-row reveal delay-2"><span>03</span><div><h3>Commitment</h3><p>Taking responsibility for the work and treating every occasion with attention.</p></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="container contact-grid">
-        <div>
-          <p class="section-label reveal">Get in touch</p>
-          <h2 id="contact-title" class="reveal delay-1">Let’s start with a <em>conversation.</em></h2>
-          <p class="lead reveal delay-2">For general information about Abbas Fireworks and its event-organizing work, reach out through the contact details below.</p>
-        </div>
-        <div class="contact-side reveal delay-2">
-          <p>For enquiries and general information</p>
-          <a class="whatsapp-link" id="whatsappLink" href="#" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.8 11.8 0 0 0 12.12 0C5.58 0 .25 5.32.25 11.87c0 2.1.55 4.15 1.6 5.96L.15 24l6.33-1.66a11.9 11.9 0 0 0 5.64 1.44h.01c6.54 0 11.87-5.33 11.87-11.87a11.8 11.8 0 0 0-3.48-8.43ZM12.13 21.76a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.67-.24-.38a9.86 9.86 0 0 1-1.52-5.24c0-5.46 4.45-9.91 9.92-9.91a9.85 9.85 0 0 1 7.02 2.91 9.85 9.85 0 0 1 2.9 7.02c0 5.47-4.45 9.92-9.92 9.92Zm5.44-7.43c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.47-2.4-1.49-.89-.8-1.49-1.78-1.66-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.5 1.7.64.72.23 1.37.2 1.89.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
-            <span>Contact on WhatsApp ↗</span>
-          </a>
-          <p class="contact-pending" id="contactPending">WhatsApp contact details will be added here.</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <a class="wordmark" href="#top">ABBAS <span>FIREWORKS</span></a>
-    <span>Events & celebrations · Faisalabad, Pakistan</span>
-    <span>© <span id="year"></span> Abbas Fireworks</span>
-  </footer>
-
-  <script>
-    (() => {
-      const header = document.getElementById('header');
-      const toggle = document.getElementById('menuToggle');
-      const nav = document.getElementById('navigation');
-      const progress = document.getElementById('progress');
-      const year = document.getElementById('year');
-      year.textContent = new Date().getFullYear();
-
-      // Add the company's WhatsApp number here in international format, digits only.
-      const WHATSAPP_NUMBER = '';
-      const waLink = document.getElementById('whatsappLink');
-      const pending = document.getElementById('contactPending');
-      if (WHATSAPP_NUMBER) {
-        waLink.href = 'https://wa.me/' + WHATSAPP_NUMBER;
-        waLink.style.display = 'inline-flex';
-        pending.hidden = true;
-      }
-
-      const closeMenu = () => {
-        header.classList.remove('menu-open');
-        document.body.classList.remove('menu-open');
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.setAttribute('aria-label', 'Open navigation');
-      };
-      toggle.addEventListener('click', () => {
-        const open = !header.classList.contains('menu-open');
-        header.classList.toggle('menu-open', open);
-        document.body.classList.toggle('menu-open', open);
-        toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-      });
-      nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-      document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
-
-      let ticking = false;
-      const updateScroll = () => {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        const ratio = max > 0 ? window.scrollY / max : 0;
-        progress.style.width = (ratio * 100) + '%';
-        header.classList.toggle('scrolled', window.scrollY > 30);
-        ticking = false;
-      };
-      window.addEventListener('scroll', () => {
-        if (!ticking) { window.requestAnimationFrame(updateScroll); ticking = true; }
-      }, { passive: true });
-      updateScroll();
-
-      const items = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const observer = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
-        items.forEach(item => observer.observe(item));
-      } else {
-        items.forEach(item => item.classList.add('visible'));
-      }
-    })();
-  </script>
-</body>
-</html>
+<section class="section contact" id="contact"><div class="container contact-grid"><div><p class="label reveal">Talk to our team</p><h2 class="reveal d1">Have a product or supply requirement? <em>Let’s connect.</em></h2><p class="lead reveal d2">For retail enquiries, wholesale orders, white-label discussions or large-scale supply requirements, contact Abbas Fireworks.</p></div><div class="contact-side reveal d2"><p>Product and business enquiries</p><a class="wa" id="wa" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.8 11.8 0 0 0 12.12 0C5.58 0 .25 5.32.25 11.87c0 2.1.55 4.15 1.6 5.96L.15 24l6.33-1.66a11.9 11.9 0 0 0 5.64 1.44h.01c6.54 0 11.87-5.33 11.87-11.87a11.8 11.8 0 0 0-3.48-8.43ZM12.13 21.76a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.67-.24-.38a9.86 9.86 0 0 1-1.52-5.24c0-5.46 4.45-9.91 9.92-9.91a9.85 9.85 0 0 1 7.02 2.91 9.85 9.85 0 0 1 2.9 7.02c0 5.47-4.45 9.92-9.92 9.92Zm5.44-7.43c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.47-2.4-1.49-.89-.8-1.49-1.78-1.66-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.5 1.7.64.72.23 1.37.2 1.89.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>WhatsApp Business Enquiry ↗</a><p class="contact-pending" id="pending">WhatsApp contact number will be connected once confirmed.</p></div></div></section>
+</main>
+<footer><a class="brand" href="#top">ABBAS <span>FIREWORKS</span></a><span>Established 1990 · Pakistan-wide supply</span><span>© <span id="year"></span> Abbas Fireworks</span></footer>
+<script>
+(()=>{const header=document.getElementById('header'),menu=document.getElementById('menu'),nav=document.getElementById('nav'),progress=document.getElementById('progress');document.getElementById('year').textContent=new Date().getFullYear();
+const WHATSAPP_NUMBER='';const wa=document.getElementById('wa'),pending=document.getElementById('pending');if(WHATSAPP_NUMBER){wa.href='https://wa.me/'+WHATSAPP_NUMBER;wa.style.display='inline-flex';pending.hidden=true}
+const close=()=>{header.classList.remove('menu-open');document.body.classList.remove('menu-open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation')};menu.addEventListener('click',()=>{const open=!header.classList.contains('menu-open');header.classList.toggle('menu-open',open);document.body.classList.toggle('menu-open',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation')});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+let busy=false;const scroll=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%';header.classList.toggle('scrolled',scrollY>25);busy=false};addEventListener('scroll',()=>{if(!busy){requestAnimationFrame(scroll);busy=true}},{passive:true});scroll();
+const cards=[...document.querySelectorAll('.product-card')],filters=[...document.querySelectorAll('.filter')];filters.forEach(btn=>btn.addEventListener('click',()=>{const value=btn.dataset.filter;filters.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));cards.forEach(card=>{const show=value==='all'||card.dataset.category.split(' ').includes(value);card.hidden=!show})}));
+const items=document.querySelectorAll('.reveal');if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -30px 0px'});items.forEach(el=>observer.observe(el))}else items.forEach(el=>el.classList.add('visible'));
+})();
+</script>
+</body></html>
