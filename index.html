@@ -50,17 +50,6 @@ a{color:inherit;text-decoration:none}
   radial-gradient(60% 50% at 72% 30%,rgba(201,169,110,.22),transparent 70%),
   radial-gradient(40% 40% at 20% 80%,rgba(201,169,110,.08),transparent 70%),
   linear-gradient(180deg,#0E0E0D 0%,#1A1816 60%,#121212 100%);}
-.hero-photo{position:absolute;z-index:1;right:var(--pad);top:16vh;width:min(38vw,560px);height:min(62vh,620px);overflow:hidden;border:1px solid rgba(201,169,110,.4);background:linear-gradient(145deg,#2A2722,#141311);box-shadow:0 28px 80px rgba(0,0,0,.32)}
-.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,11,.02) 35%,rgba(12,12,11,.72) 100%);pointer-events:none}
-.hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.82) contrast(1.04)}
-.hero-photo-placeholder{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--ivory-dim);background:radial-gradient(circle at 50% 35%,rgba(201,169,110,.18),transparent 34%)}
-.hero-photo-placeholder::before{content:"";position:absolute;width:58%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(201,169,110,.38)}
-.hero-photo-placeholder span,.hero-photo-placeholder strong,.hero-photo-placeholder small{position:relative;z-index:1}
-.hero-photo-placeholder span{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
-.hero-photo-placeholder strong{font-family:var(--serif);font-weight:400;font-size:clamp(24px,3vw,42px);line-height:1.05;color:var(--ivory);max-width:310px}
-.hero-photo-placeholder small{margin-top:18px;font-size:11px;color:var(--ivory-dim)}
-.hero-photo:not(.empty) .hero-photo-placeholder{display:none}
-.hero-photo.empty img{display:none}
 .hero-arc{position:absolute;right:-12vw;top:8vh;width:min(70vw,760px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(201,169,110,.28);transform:translateZ(0);will-change:transform}
 .hero-arc.two{width:min(52vw,560px);top:calc(8vh + 90px);right:calc(-12vw + 100px);border-color:rgba(243,237,226,.10)}
 .hero-arc.three{width:min(34vw,360px);top:calc(8vh + 200px);right:calc(-12vw + 200px);border-color:rgba(201,169,110,.18)}
@@ -202,9 +191,6 @@ footer .brand{font-size:16px}
   .nav.open .menu-btn span:nth-child(2){opacity:0}
   .nav.open .menu-btn span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
   .scroll-cue{display:none}
-  .hero{display:block;padding-top:150px}
-  .hero-content{position:relative;z-index:2}
-  .hero-photo{position:relative;right:auto;top:auto;width:100%;height:min(62vh,460px);min-height:300px;margin-top:64px;z-index:2}
   .palette{flex-wrap:wrap}
   .swatch{flex:1 1 50%;min-height:120px}
   .type-spec{grid-template-columns:1fr}
@@ -251,14 +237,6 @@ footer .brand{font-size:16px}
     <p class="eyebrow rise">Established 1990 · Faisalabad, Pakistan</p>
     <h1 id="hero-title" class="rise">Light, <em>composed</em><br>with care.</h1>
     <p class="hero-lede rise">Abbas Fireworks presents its story, its standards, and its commitment to responsible public communication.</p>
-  </div>
-  <div class="hero-photo empty" aria-label="Hero image upload slot">
-    <img src="assets/images/hero.jpg" alt="Abbas Fireworks hero visual" onerror="this.closest('.hero-photo').classList.add('empty');this.remove()">
-    <div class="hero-photo-placeholder">
-      <span>Hero image slot</span>
-      <strong>Upload your approved hero visual</strong>
-      <small>Save it as assets/images/hero.jpg · recommended 1600 × 1100 px</small>
-    </div>
   </div>
   <div class="scroll-cue" aria-hidden="true">Scroll<i></i></div>
 </section>
