@@ -1,305 +1,376 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Abbas Fireworks | Premium Brand Experience</title>
-<meta name="description" content="Abbas Fireworks: company background, brand philosophy, visual identity, safety and responsibility, and general contact information.">
-<meta property="og:title" content="Abbas Fireworks">
-<meta property="og:description" content="A premium digital brand experience for Abbas Fireworks.">
-<meta name="theme-color" content="#121212">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --ink:#121212;--ink-2:#1B1A18;--ink-3:#242220;
-  --ivory:#F3EDE2;--ivory-dim:#BDB6A8;
-  --gold:#C9A96E;--gold-dim:#8E7449;
-  --line:rgba(243,237,226,.12);
-  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
-  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --pad:clamp(20px,5vw,72px);
-  --ease:cubic-bezier(.2,.7,.1,1);
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--ink);color:var(--ivory);font-family:var(--sans);font-weight:300;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-img,svg{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
-.skip{position:absolute;left:-9999px;top:8px;background:var(--gold);color:var(--ink);padding:8px 14px;z-index:99}
-.skip:focus{left:8px}
-
-/* Navigation */
-.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad);transition:background .5s var(--ease),padding .5s var(--ease),border-color .5s;border-bottom:1px solid transparent}
-.nav.solid{background:rgba(18,18,18,.92);backdrop-filter:blur(8px);padding:14px var(--pad);border-color:var(--line)}
-.brand{font-family:var(--sans);font-size:17px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ivory)}
-.brand span{color:var(--ivory)}
-.links{display:flex;gap:clamp(18px,3vw,40px);list-style:none}
-.links a{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ivory-dim);position:relative;padding:6px 0;transition:color .3s}
-.links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:width .5s var(--ease)}
-.links a:hover,.links a[aria-current="true"]{color:var(--ivory)}
-.links a:hover::after,.links a[aria-current="true"]::after{width:100%}
-.menu-btn{display:none;background:none;border:0;color:var(--ivory);width:44px;height:44px;cursor:pointer}
-.menu-btn span{display:block;width:24px;height:1px;background:var(--ivory);margin:7px auto;transition:transform .4s var(--ease)}
-
-/* Hero */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;padding:0 var(--pad) clamp(64px,10vh,120px)}
-.hero-art{position:absolute;inset:0;background:
-  radial-gradient(60% 50% at 72% 30%,rgba(201,169,110,.22),transparent 70%),
-  radial-gradient(40% 40% at 20% 80%,rgba(201,169,110,.08),transparent 70%),
-  linear-gradient(180deg,#0E0E0D 0%,#1A1816 60%,#121212 100%);}
-.hero-arc{position:absolute;right:-12vw;top:8vh;width:min(70vw,760px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(201,169,110,.28);transform:translateZ(0);will-change:transform}
-.hero-arc.two{width:min(52vw,560px);top:calc(8vh + 90px);right:calc(-12vw + 100px);border-color:rgba(243,237,226,.10)}
-.hero-arc.three{width:min(34vw,360px);top:calc(8vh + 200px);right:calc(-12vw + 200px);border-color:rgba(201,169,110,.18)}
-.hero-grain{position:absolute;inset:0;opacity:.06;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-.hero-content{position:relative;max-width:980px}
-.eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:28px;display:flex;align-items:center;gap:16px}
-.eyebrow::before{content:"";width:48px;height:1px;background:var(--gold)}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,9vw,128px);line-height:.95;letter-spacing:-.01em}
-h1 em{font-style:italic;color:var(--gold)}
-.hero-lede{margin-top:32px;max-width:520px;font-size:clamp(16px,1.6vw,19px);color:var(--ivory-dim)}
-.scroll-cue{position:absolute;right:var(--pad);bottom:clamp(64px,10vh,120px);display:flex;flex-direction:column;align-items:center;gap:14px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--ivory-dim);writing-mode:vertical-rl}
-.scroll-cue i{display:block;width:1px;height:70px;background:var(--line);position:relative;overflow:hidden}
-.scroll-cue i::after{content:"";position:absolute;inset:0;background:var(--gold);animation:drip 2.4s var(--ease) infinite;transform-origin:top}
-@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-
-/* Gallery */
-.gal-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:56px}
-.gal-head .body{max-width:360px}
-.gallery-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(150px,19vw,250px);grid-auto-flow:dense;gap:clamp(10px,1.6vw,20px)}
-.shot{position:relative;overflow:hidden;margin:0;cursor:zoom-in;background:var(--bg);outline:none}
-.shot .art{position:absolute;inset:0;transition:transform 1.4s var(--ease)}
-.shot .art::before{content:"";position:absolute;width:42%;aspect-ratio:1;left:22%;top:20%;border-radius:50%;border:1px solid rgba(201,169,110,.32);box-shadow:0 0 70px rgba(201,169,110,.10);transition:box-shadow .9s var(--ease),border-color .9s var(--ease)}
-.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
-.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,12,11,.88) 0%,rgba(12,12,11,0) 52%);pointer-events:none}
-.shot figcaption{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:20px 22px;display:flex;flex-direction:column;gap:4px}
-.shot .n{font-size:11px;letter-spacing:.24em;color:var(--gold)}
-.shot b{font-family:var(--serif);font-weight:400;font-size:clamp(18px,1.6vw,22px);color:var(--ivory)}
-.shot:hover .art,.shot:hover img,.shot:focus-visible .art,.shot:focus-visible img{transform:scale(1.06)}
-.shot:hover .art::before,.shot:focus-visible .art::before{border-color:rgba(201,169,110,.7);box-shadow:0 0 90px rgba(201,169,110,.25)}
-.shot:focus-visible{box-shadow:0 0 0 1px var(--gold) inset}
-.lb{width:min(92vw,1080px);padding:0;border:1px solid var(--line);background:var(--ink-2);color:var(--ivory)}
-.lb::backdrop{background:rgba(8,8,8,.92)}
-.lb-art{aspect-ratio:4/3;position:relative}
-.lb-art::before{content:"";position:absolute;width:38%;aspect-ratio:1;left:31%;top:26%;border-radius:50%;border:1px solid rgba(201,169,110,.35)}
-.lb-bar{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;gap:16px}
-.lb-bar p{font-family:var(--serif);font-size:22px}
-.lb-close{background:none;border:1px solid var(--line);color:var(--ivory);width:44px;height:44px;font-size:22px;cursor:pointer;transition:border-color .3s,color .3s}
-.lb-close:hover{border-color:var(--gold);color:var(--gold)}
-@media (max-width:760px){.gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}.shot{grid-column:span 1!important;grid-row:span 1!important}.shot.wide{grid-column:span 2!important}}
-
-/* Glowing dot field (fixed, behind content) */
-.dots{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.dot{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:var(--gold);box-shadow:0 0 calc(var(--s)*4) var(--gold),0 0 calc(var(--s)*9) rgba(201,169,110,.35);opacity:var(--o);animation:twinkle var(--d) ease-in-out var(--delay) infinite alternate}
-@keyframes twinkle{from{opacity:.05;transform:scale(.7)}to{opacity:var(--o);transform:scale(1.25)}}
-.dot.drift{animation:twinkle var(--d) ease-in-out var(--delay) infinite alternate,float var(--f) ease-in-out infinite alternate}
-@keyframes float{from{translate:0 0}to{translate:var(--dx) var(--dy)}}
-
-/* Entrance */
-.rise{opacity:0;transform:translateY(28px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
-.rise.in,.no-js .rise{opacity:1;transform:none}
-.hero .rise:nth-child(2){transition-delay:.15s}
-.hero .rise:nth-child(3){transition-delay:.3s}
-.hero .rise:nth-child(4){transition-delay:.45s}
-
-/* Sections */
-section{position:relative;padding:clamp(96px,14vh,180px) var(--pad)}
-.wrap{max-width:1240px;margin:0 auto}
-.label{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
-h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.4vw,76px);line-height:1.05;margin-bottom:28px}
-h2 em{color:var(--gold);font-style:italic}
-p.body{color:var(--ivory-dim);max-width:640px;font-size:clamp(16px,1.4vw,18px)}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,120px);align-items:center}
-.rule{height:1px;background:var(--line);margin:0 var(--pad)}
-
-/* About */
-.about-visual{aspect-ratio:4/5;position:relative;background:linear-gradient(160deg,#2A2722,#141311);overflow:hidden}
-.about-visual::before{content:"";position:absolute;width:70%;aspect-ratio:1;left:15%;top:18%;border-radius:50%;border:1px solid rgba(201,169,110,.35)}
-.about-visual::after{content:"";position:absolute;width:45%;aspect-ratio:1;left:30%;top:33%;border-radius:50%;background:radial-gradient(circle,rgba(201,169,110,.35),transparent 70%)}
-.caption{margin-top:14px;font-size:12px;color:var(--ivory-dim);letter-spacing:.06em}
-.placeholder{color:var(--gold-dim);font-style:italic}
-.facts{list-style:none;margin-top:44px;border-top:1px solid var(--line)}
-.facts li{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);font-size:15px}
-.facts li span:first-child{color:var(--ivory-dim)}
-
-/* Philosophy: sticky storytelling */
-.philo{background:var(--ink-2)}
-.philo-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,7vw,120px)}
-.philo-sticky{position:sticky;top:30vh;align-self:start}
-.pillars{display:grid;gap:clamp(64px,12vh,120px)}
-.pillar{border-left:1px solid var(--gold);padding-left:28px}
-.pillar .num{font-family:var(--serif);font-size:20px;color:var(--gold);font-style:italic}
-.pillar h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,40px);margin:10px 0 14px}
-.pillar p{color:var(--ivory-dim);max-width:480px}
-
-/* Visual identity */
-.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,2vw,28px)}
-.tile{position:relative;overflow:hidden;background:var(--ink-3);min-height:220px}
-.tile.a{grid-column:span 7;min-height:460px;background:linear-gradient(120deg,#2B2823,#131211)}
-.tile.b{grid-column:span 5;min-height:460px;background:linear-gradient(200deg,#1E1C19,#0F0F0E)}
-.tile.c{grid-column:span 4;min-height:300px;background:linear-gradient(90deg,#171614,#2E2A24)}
-.tile.d{grid-column:span 8;min-height:300px;background:linear-gradient(0deg,#1A1816,#24211D)}
-.tile .inner{position:absolute;inset:0;will-change:transform}
-.tile::after{content:"";position:absolute;left:14%;top:22%;width:44%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(201,169,110,.3)}
-.tile.b::after{left:40%;top:46%;width:30%}
-.tile .tag{position:absolute;left:20px;bottom:18px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ivory-dim)}
-.palette{display:flex;gap:0;margin-top:56px;border:1px solid var(--line)}
-.swatch{flex:1;padding:26px 20px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12px;letter-spacing:.06em}
-.swatch b{font-family:var(--serif);font-weight:500;font-size:19px;letter-spacing:0;margin-bottom:4px}
-.type-spec{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.type-spec div{border-top:1px solid var(--line);padding-top:18px}
-.type-spec .sample{font-family:var(--serif);font-size:34px;line-height:1.1;margin-bottom:8px}
-.type-spec small{color:var(--ivory-dim);font-size:13px}
-
-/* Safety */
-.safety{background:var(--ink-2)}
-.safety-list{list-style:none;display:grid;gap:0;border-top:1px solid var(--line)}
-.safety-list li{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:26px 0;border-bottom:1px solid var(--line)}
-.safety-list .n{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:20px}
-.safety-list h3{font-weight:400;font-size:16px;letter-spacing:.02em;margin-bottom:6px;color:var(--ivory)}
-.safety-list p{color:var(--ivory-dim);font-size:15px}
-.notice{margin-top:44px;padding:26px 28px;border:1px solid var(--gold-dim);font-size:14px;color:var(--ivory-dim);max-width:720px}
-.notice strong{color:var(--gold);font-weight:500}
-
-/* Contact */
-.contact-list{list-style:none;margin-top:36px;display:grid;gap:0}
-.contact-list li{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
-.contact-list li:last-child{border-bottom:1px solid var(--line)}
-.contact-list .k{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);padding-top:4px}
-.contact-list .v{font-family:var(--serif);font-size:22px}
-.contact-list a{border-bottom:1px solid var(--gold-dim);transition:border-color .3s,color .3s}
-.contact-list a:hover{color:var(--gold);border-color:var(--gold)}
-
-footer{padding:40px var(--pad) 48px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;font-size:12px;color:var(--ivory-dim);letter-spacing:.06em}
-footer .brand{font-size:16px}
-
-/* Responsive */
-@media (max-width:960px){
-  .split,.philo-grid{grid-template-columns:1fr}
-  .philo-sticky{position:relative;top:auto}
-  .tile.a,.tile.b,.tile.c,.tile.d{grid-column:span 12;min-height:320px}
-  .about-visual{aspect-ratio:4/3}
-}
-@media (max-width:760px){
-  .menu-btn{display:block}
-  .links{position:fixed;inset:0;background:var(--ink);flex-direction:column;justify-content:center;align-items:center;gap:30px;opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
-  .links a{font-size:14px}
-  .nav.open .links{opacity:1;pointer-events:auto}
-  .nav.open .menu-btn span:nth-child(1){transform:translateY(8px) rotate(45deg)}
-  .nav.open .menu-btn span:nth-child(2){opacity:0}
-  .nav.open .menu-btn span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
-  .scroll-cue{display:none}
-  .palette{flex-wrap:wrap}
-  .swatch{flex:1 1 50%;min-height:120px}
-  .type-spec{grid-template-columns:1fr}
-  .contact-list li{grid-template-columns:1fr;gap:4px}
-  .safety-list li{grid-template-columns:40px 1fr}
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
-  .rise{opacity:1;transform:none}
-  .hero-arc,.tile .inner{transform:none!important}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11110f">
+  <meta name="description" content="Discover Abbas Fireworks — an event-organizing company bringing thoughtful planning, atmosphere and memorable celebrations together.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Abbas Fireworks | Events, thoughtfully brought together">
+  <meta property="og:description" content="A considered approach to events, celebrations and the moments that bring people together.">
+  <title>Abbas Fireworks | Events & Celebrations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#11110f; --surface:#191916; --surface-2:#22211d;
+      --paper:#f2eee6; --muted:#aaa69c; --gold:#c7a66a; --gold-soft:#8e754d;
+      --line:rgba(242,238,230,.13); --serif:"Playfair Display",Georgia,serif;
+      --sans:"DM Sans",Arial,sans-serif; --gutter:clamp(22px,6vw,88px);
+      --ease:cubic-bezier(.2,.72,.18,1);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:86px;-webkit-text-size-adjust:100%}
+    body{margin:0;background:var(--bg);color:var(--paper);font-family:var(--sans);font-weight:300;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    body.menu-open{overflow:hidden}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    img,svg{display:block;max-width:100%}
+    ::selection{background:var(--gold);color:var(--bg)}
+    :focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+    .skip{position:absolute;top:10px;left:-9999px;z-index:1000;padding:10px 16px;background:var(--gold);color:var(--bg)}
+    .skip:focus{left:10px}
+    .progress{position:fixed;inset:0 auto auto 0;height:2px;width:0;background:var(--gold);z-index:120;transform-origin:left}
+    .site-header{position:fixed;inset:0 0 auto;z-index:100;padding:22px var(--gutter);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid transparent;transition:padding .45s var(--ease),background .45s var(--ease),border-color .45s var(--ease)}
+    .site-header.scrolled{padding-top:13px;padding-bottom:13px;background:rgba(17,17,15,.91);backdrop-filter:blur(14px);border-color:var(--line)}
+    .wordmark{font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+    .wordmark span{color:var(--gold)}
+    .nav-links{display:flex;align-items:center;gap:clamp(18px,3vw,42px);list-style:none;margin:0;padding:0}
+    .nav-links a{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);transition:color .25s}
+    .nav-links a:hover{color:var(--paper)}
+    .nav-contact{color:var(--gold)!important}
+    .menu-toggle{display:none;width:44px;height:44px;border:1px solid var(--line);background:transparent;color:var(--paper);cursor:pointer}
+    .menu-toggle span{display:block;width:17px;height:1px;background:currentColor;margin:5px auto;transition:transform .3s,opacity .3s}
+    .site-header.menu-open .menu-toggle span:first-child{transform:translateY(3px) rotate(45deg)}
+    .site-header.menu-open .menu-toggle span:last-child{transform:translateY(-3px) rotate(-45deg)}
+    .hero{min-height:100svh;position:relative;display:flex;align-items:flex-end;padding:170px var(--gutter) clamp(78px,12vh,132px);overflow:hidden;isolation:isolate}
+    .hero-bg{position:absolute;inset:0;z-index:-3;background:radial-gradient(ellipse at 76% 35%,rgba(199,166,106,.17),transparent 36%),radial-gradient(ellipse at 12% 85%,rgba(109,82,47,.17),transparent 35%),linear-gradient(135deg,#171713 0%,#11110f 54%,#1d1b16 100%)}
+    .hero-glow{position:absolute;z-index:-2;width:min(70vw,820px);aspect-ratio:1;right:-12%;top:4%;border:1px solid rgba(199,166,106,.24);border-radius:50%;box-shadow:0 0 100px rgba(199,166,106,.06),inset 0 0 90px rgba(199,166,106,.04)}
+    .hero-glow:before,.hero-glow:after{content:"";position:absolute;border:1px solid rgba(242,238,230,.11);border-radius:50%;inset:12%}
+    .hero-glow:after{inset:25%;border-color:rgba(199,166,106,.19)}
+    .hero-orbit{position:absolute;width:7px;height:7px;right:22%;top:27%;border-radius:50%;background:var(--gold);box-shadow:0 0 26px 8px rgba(199,166,106,.25)}
+    .hero-copy{width:min(900px,100%);position:relative}
+    .eyebrow{display:flex;align-items:center;gap:14px;margin:0 0 28px;color:var(--gold);font-size:10px;letter-spacing:.28em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:38px;height:1px;background:var(--gold)}
+    h1,h2,h3,p{margin-top:0}
+    h1{max-width:950px;margin-bottom:26px;font:400 clamp(54px,9.5vw,132px)/.99 var(--serif);letter-spacing:-.045em}
+    h1 em,h2 em{font-weight:400;color:var(--gold);font-style:italic}
+    .hero-intro{max-width:520px;color:var(--muted);font-size:clamp(15px,1.5vw,18px);line-height:1.9;margin-bottom:38px}
+    .text-link{display:inline-flex;align-items:center;gap:16px;color:var(--paper);font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding-bottom:9px;border-bottom:1px solid var(--gold-soft);transition:gap .3s,color .3s}
+    .text-link:hover{gap:24px;color:var(--gold)}
+    .text-link b{font-size:17px;font-weight:300;color:var(--gold)}
+    .hero-index{position:absolute;right:var(--gutter);bottom:clamp(78px,12vh,132px);display:flex;align-items:center;gap:14px;color:var(--muted);font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+    .hero-index:before{content:"";width:54px;height:1px;background:var(--gold-soft)}
+    .section{padding:clamp(96px,14vw,180px) var(--gutter);position:relative}
+    .container{max-width:1240px;margin:0 auto}
+    .section-label{margin:0 0 22px;color:var(--gold);font-size:10px;letter-spacing:.27em;text-transform:uppercase}
+    h2{font:400 clamp(39px,6vw,78px)/1.08 var(--serif);letter-spacing:-.03em;margin-bottom:25px}
+    .lead{max-width:650px;color:var(--muted);font-size:clamp(15px,1.35vw,18px);line-height:1.9}
+    .intro-grid{display:grid;grid-template-columns:1fr .92fr;gap:clamp(48px,9vw,140px);align-items:center}
+    .visual-panel{position:relative;min-height:590px;overflow:hidden;background:linear-gradient(145deg,#28251f,#151512 68%);isolation:isolate}
+    .visual-panel:before{content:"";position:absolute;width:75%;aspect-ratio:1;border:1px solid rgba(199,166,106,.38);border-radius:50%;left:12%;top:11%;box-shadow:0 0 100px rgba(199,166,106,.08)}
+    .visual-panel:after{content:"";position:absolute;width:48%;aspect-ratio:1;border:1px solid rgba(242,238,230,.18);border-radius:50%;left:26%;top:25%;background:radial-gradient(circle at 50% 50%,rgba(199,166,106,.23),transparent 68%)}
+    .panel-orb{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--gold);top:27%;left:69%;box-shadow:0 0 35px 10px rgba(199,166,106,.28)}
+    .panel-caption{position:absolute;z-index:2;left:28px;right:28px;bottom:24px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+    .intro-copy h2{max-width:600px}
+    .intro-copy .lead{margin-bottom:28px}
+    .thin-rule{height:1px;background:var(--line);margin-top:36px}
+    .approach{background:var(--surface)}
+    .approach-head{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:70px}
+    .approach-head h2{max-width:620px;margin-bottom:0}
+    .approach-head .lead{max-width:330px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .step{padding:34px 32px 40px 0;min-height:270px}
+    .step+.step{border-left:1px solid var(--line);padding-left:32px}
+    .step-no{font:italic 22px var(--serif);color:var(--gold)}
+    .step h3{font:400 clamp(25px,3vw,36px) var(--serif);margin:28px 0 14px}
+    .step p{max-width:300px;color:var(--muted);font-size:14px;line-height:1.85;margin:0}
+    .moments-head{max-width:760px;margin-bottom:56px}
+    .moments-grid{display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:300px 300px;gap:16px}
+    .moment{position:relative;overflow:hidden;background:#24221d;isolation:isolate}
+    .moment:first-child{grid-row:span 2}
+    .moment:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(199,166,106,.22),transparent 42%),linear-gradient(140deg,#393126,#171613 66%)}
+    .moment:nth-child(2):before{background:radial-gradient(ellipse at 65% 28%,rgba(199,166,106,.27),transparent 36%),linear-gradient(135deg,#27241e,#11110f)}
+    .moment:nth-child(3):before{background:radial-gradient(ellipse at 25% 65%,rgba(164,123,67,.2),transparent 40%),linear-gradient(45deg,#151512,#302a20)}
+    .moment:after{content:"";position:absolute;width:70%;aspect-ratio:1;border:1px solid rgba(199,166,106,.35);border-radius:50%;left:15%;top:12%;transition:transform 1s var(--ease)}
+    .moment:nth-child(2):after{width:48%;left:26%;top:20%}
+    .moment:nth-child(3):after{width:56%;left:22%;top:17%}
+    .moment:hover:after{transform:scale(1.08) rotate(12deg)}
+    .moment-inner{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;padding:26px;z-index:2;gap:15px;background:linear-gradient(0deg,rgba(10,10,9,.78),transparent 55%)}
+    .moment small{display:block;color:var(--gold);font-size:9px;letter-spacing:.23em;text-transform:uppercase;margin-bottom:7px}
+    .moment h3{font:400 clamp(22px,2.7vw,34px) var(--serif);margin:0}
+    .moment-mark{color:rgba(242,238,230,.55);font:italic 24px var(--serif)}
+    .statement{background:var(--surface-2);text-align:center}
+    .statement .container{max-width:920px}
+    .statement h2{font-size:clamp(36px,6vw,76px)}
+    .statement .lead{margin:0 auto}
+    .values{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(50px,9vw,130px);align-items:start}
+    .value-list{border-top:1px solid var(--line)}
+    .value-row{display:grid;grid-template-columns:60px 1fr;gap:20px;padding:24px 0;border-bottom:1px solid var(--line)}
+    .value-row span{font:italic 20px var(--serif);color:var(--gold)}
+    .value-row h3{font:400 25px var(--serif);margin:0 0 5px}
+    .value-row p{color:var(--muted);font-size:14px;margin:0;max-width:500px}
+    .contact{background:linear-gradient(135deg,#1d1b16,#11110f 65%)}
+    .contact-grid{display:grid;grid-template-columns:1fr .7fr;gap:60px;align-items:end}
+    .contact h2{max-width:760px}
+    .contact-side{border-top:1px solid var(--line);padding-top:24px}
+    .contact-side p{color:var(--muted);font-size:14px;margin-bottom:18px}
+    .whatsapp-link{display:none;align-items:center;gap:12px;color:var(--gold);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding-bottom:12px;border-bottom:1px solid var(--gold-soft);width:max-content;max-width:100%}
+    .whatsapp-link svg{width:19px;height:19px;fill:currentColor}
+    .contact-pending{color:var(--muted);font-size:12px}
+    footer{padding:32px var(--gutter) 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--muted);font-size:10px;letter-spacing:.08em}
+    footer .wordmark{color:var(--paper)}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+    .reveal.visible{opacity:1;transform:none}
+    .delay-1{transition-delay:.12s}.delay-2{transition-delay:.24s}.delay-3{transition-delay:.36s}
+    @media(max-width:900px){
+      .intro-grid,.values{grid-template-columns:1fr;gap:45px}
+      .visual-panel{min-height:460px}
+      .approach-head{display:block}.approach-head .lead{margin-top:24px}
+      .contact-grid{grid-template-columns:1fr;gap:38px}
+    }
+    @media(max-width:700px){
+      .site-header{padding:14px 20px}
+      .site-header.scrolled{padding:10px 20px}
+      .menu-toggle{display:block;position:relative;z-index:102}
+      .nav-links{position:fixed;inset:0;background:rgba(17,17,15,.98);backdrop-filter:blur(16px);display:flex;flex-direction:column;justify-content:center;gap:28px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility .3s}
+      .site-header.menu-open .nav-links{opacity:1;visibility:visible;pointer-events:auto}
+      .nav-links a{font-size:13px;letter-spacing:.22em}
+      .hero{min-height:90svh;padding:145px 22px 84px}
+      .hero-glow{width:110vw;right:-55%;top:8%}
+      .hero-index{display:none}
+      .eyebrow{font-size:9px;letter-spacing:.2em}
+      h1{font-size:clamp(51px,13vw,82px)}
+      .section{padding:90px 22px}
+      .visual-panel{min-height:390px}
+      .approach-head{margin-bottom:42px}
+      .steps{grid-template-columns:1fr}
+      .step{min-height:0;padding:26px 0 30px}
+      .step+.step{border-left:0;border-top:1px solid var(--line);padding-left:0}
+      .step h3{margin:14px 0 8px}
+      .moments-grid{grid-template-columns:1fr;grid-template-rows:320px 230px 230px}
+      .moment:first-child{grid-row:auto}
+      .moment-inner{padding:20px}
+      .value-row{grid-template-columns:40px 1fr;gap:14px}
+      .contact-grid{gap:28px}
+      footer{padding:26px 22px 32px;align-items:flex-start;flex-direction:column}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+      .reveal{opacity:1;transform:none}
+    }
+  </style>
 </head>
 <body>
-<div class="dots" id="dots" aria-hidden="true"></div>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="nav" id="nav">
-  <a href="#top" class="brand">Abbas <span>Fireworks</span></a>
-  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span><span></span></button>
-  <nav aria-label="Primary">
-    <ul class="links" id="links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#philosophy">Philosophy</a></li>
-      <li><a href="#identity">Identity</a></li>
-      <li><a href="#safety">Safety</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-</header>
-
-<main id="main">
-<!-- HERO -->
-<section class="hero" id="top" aria-labelledby="hero-title" style="padding-top:0">
-  <div class="hero-art" aria-hidden="true"></div>
-  <div class="hero-arc" data-parallax="-0.08" aria-hidden="true"></div>
-  <div class="hero-arc two" data-parallax="-0.14" aria-hidden="true"></div>
-  <div class="hero-arc three" data-parallax="-0.2" aria-hidden="true"></div>
-  <div class="hero-grain" aria-hidden="true"></div>
-  <div class="hero-content">
-    <p class="eyebrow rise">Established 1990 · Faisalabad, Pakistan</p>
-    <h1 id="hero-title" class="rise">Light, <em>composed</em><br>with care.</h1>
-    <p class="hero-lede rise">Abbas Fireworks presents its story, its standards, and its commitment to responsible public communication.</p>
-  </div>
-  <div class="scroll-cue" aria-hidden="true">Scroll<i></i></div>
-</section>
-
-<!-- ABOUT -->
-<section id="about" aria-labelledby="about-title">
-  <div class="wrap split">
-    <div class="rise">
-      <div class="about-visual" role="img" aria-label="Abstract composition placeholder"></div>
-      <p class="caption"><span class="placeholder">[Replace with approved company photography]</span></p>
-    </div>
-    <div>
-      <p class="label rise">About the Company</p>
-      <h2 id="about-title" class="rise">A name built on <em>reputation</em>, not noise.</h2>
-      <p class="body rise">Established in 1990 in Faisalabad, Punjab, Pakistan, Abbas Fireworks runs its own production setup at scale, supporting wholesale, white-label, and retail work with a team of 50+ members.</p>
-      <ul class="facts rise" aria-label="Company details">
-        <li><span>Founded</span><span>1990</span></li>
-        <li><span>Headquarters</span><span>Faisalabad, Punjab, Pakistan</span></li>
-        <li><span>Team</span><span>50+ members</span></li>
-        <li><span>License No.</span><span>67/90</span></li>
-        <li><span>Operations</span><span>Production · Wholesale · White-label · Retail</span></li>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <header class="site-header" id="header">
+    <a class="wordmark" href="#top" aria-label="Abbas Fireworks home">ABBAS <span>FIREWORKS</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
+    <nav aria-label="Main navigation">
+      <ul class="nav-links" id="navigation">
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#approach">Our Approach</a></li>
+        <li><a href="#moments">The Experience</a></li>
+        <li><a href="#values">What Matters</a></li>
+        <li><a class="nav-contact" href="#contact">Contact</a></li>
       </ul>
-    </div>
-  </div>
-</section>
+    </nav>
+  </header>
 
-<div class="rule" aria-hidden="true"></div>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-orbit" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow reveal">Abbas Fireworks · Events & Celebrations</p>
+        <h1 id="hero-title" class="reveal delay-1">Moments made<br><em>meaningful.</em></h1>
+        <p class="hero-intro reveal delay-2">Thoughtful event organizing, considered details and a welcoming approach to bringing people together.</p>
+        <a class="text-link reveal delay-3" href="#about">Discover Abbas <b aria-hidden="true">↘</b></a>
+      </div>
+      <div class="hero-index" aria-hidden="true">A considered approach to every occasion</div>
+    </section>
 
-<!-- PHILOSOPHY -->
-<section class="philo" id="philosophy" aria-labelledby="philo-title">
-  <div class="wrap philo-grid">
-    <div class="philo-sticky">
-      <p class="label rise">Brand Philosophy</p>
-      <h2 id="philo-title" class="rise">Three principles, <em>held</em> steadily.</h2>
-      <p class="body rise">The brand rests on quality, responsibility, and professionalism. Each principle below is a commitment we intend to meet in every public interaction.</p>
-    </div>
-    <div class="pillars">
-      <article class="pillar rise">
-        <p class="num">i.</p>
-        <h3>Quality</h3>
-        <p>Careful presentation, consistent standards, and attention to detail in everything we publish and show.</p>
-      </article>
-      <article class="pillar rise">
-        <p class="num">ii.</p>
-        <h3>Responsibility</h3>
-        <p>Clear, accurate communication that respects the law, the community, and the people we serve.</p>
-      </article>
-      <article class="pillar rise">
-        <p class="num">iii.</p>
-        <h3>Professionalism</h3>
-        <p>Honest dealings, prompt replies, and a calm, respectful voice in every channel.</p>
-      </article>
-    </div>
-  </div>
-</section>
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container intro-grid">
+        <div class="visual-panel reveal" role="img" aria-label="Abstract golden rings representing a gathering of moments">
+          <span class="panel-orb" aria-hidden="true"></span>
+          <div class="panel-caption"><span>Abbas Fireworks</span><span>Events · People · Moments</span></div>
+        </div>
+        <div class="intro-copy">
+          <p class="section-label reveal">A little about us</p>
+          <h2 id="about-title" class="reveal delay-1">Every occasion has a story <em>worth bringing to life.</em></h2>
+          <p class="lead reveal delay-2">Abbas Fireworks is an event-organizing company with a focus on bringing occasions and celebrations together. This is a place to discover the company, understand its approach and explore its work.</p>
+          <p class="lead reveal delay-3">We believe the best experiences feel considered from the first detail to the final moment.</p>
+          <div class="thin-rule reveal"></div>
+        </div>
+      </div>
+    </section>
 
-<!-- VISUAL IDENTITY -->
-<section id="identity" aria-labelledby="identity-title">
-  <div class="wrap">
-    <p class="label rise">Visual Identity</p>
-    <h2 id="identity-title" class="rise">Restraint, <em>light</em>, and depth.</h2>
-    <p class="body rise">A deep charcoal foundation, ivory type, and champagne-gold accents form the visual language. Imagery is composed with generous space and cinematic lighting.</p>
+    <section class="section approach" id="approach" aria-labelledby="approach-title">
+      <div class="container">
+        <div class="approach-head">
+          <div>
+            <p class="section-label reveal">How we think</p>
+            <h2 id="approach-title" class="reveal delay-1">A thoughtful approach,<br><em>from start to finish.</em></h2>
+          </div>
+          <p class="lead reveal delay-2">Good events are shaped by more than a single moment. Care, clarity and attention to detail make the whole experience feel connected.</p>
+        </div>
+        <div class="steps">
+          <article class="step reveal">
+            <span class="step-no">01</span>
+            <h3>Understand</h3>
+            <p>Start with the occasion, the people and the feeling the experience should create.</p>
+          </article>
+          <article class="step reveal delay-1">
+            <span class="step-no">02</span>
+            <h3>Bring it together</h3>
+            <p>Keep the details connected through thoughtful preparation and clear coordination.</p>
+          </article>
+          <article class="step reveal delay-2">
+            <span class="step-no">03</span>
+            <h3>Make it memorable</h3>
+            <p>Give every part of the occasion the attention it deserves, so people can enjoy being there.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-    <div class="palette rise" role="list" aria-label="Colour palette">
-      <div class="swatch" role="listitem" style="background:#121212"><b>Charcoal</b>#121212</div>
-      <div class="swatch" role="listitem" style="background:#1B1A18"><b>
+    <section class="section" id="moments" aria-labelledby="moments-title">
+      <div class="container">
+        <div class="moments-head">
+          <p class="section-label reveal">The experience</p>
+          <h2 id="moments-title" class="reveal delay-1">It is always about<br><em>the moments between us.</em></h2>
+          <p class="lead reveal delay-2">Every gathering has its own atmosphere. The details may change, but the feeling of being part of something special stays with us.</p>
+        </div>
+        <div class="moments-grid">
+          <article class="moment reveal">
+            <div class="moment-inner"><div><small>01 · The setting</small><h3>Space to come together</h3></div><span class="moment-mark">I</span></div>
+          </article>
+          <article class="moment reveal delay-1">
+            <div class="moment-inner"><div><small>02 · The details</small><h3>Thought in every detail</h3></div><span class="moment-mark">II</span></div>
+          </article>
+          <article class="moment reveal delay-2">
+            <div class="moment-inner"><div><small>03 · The memories</small><h3>Moments to remember</h3></div><span class="moment-mark">III</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section statement" aria-labelledby="statement-title">
+      <div class="container">
+        <p class="section-label reveal">Our point of view</p>
+        <h2 id="statement-title" class="reveal delay-1">“The smallest details can shape <em>the biggest memories.</em>”</h2>
+        <p class="lead reveal delay-2">We value the thought behind the experience just as much as the moment everyone comes together.</p>
+      </div>
+    </section>
+
+    <section class="section" id="values" aria-labelledby="values-title">
+      <div class="container values">
+        <div>
+          <p class="section-label reveal">What matters to us</p>
+          <h2 id="values-title" class="reveal delay-1">The principles behind <em>the work.</em></h2>
+          <p class="lead reveal delay-2">A dependable experience starts with a dependable approach.</p>
+        </div>
+        <div class="value-list">
+          <article class="value-row reveal"><span>01</span><div><h3>Care</h3><p>Respect for the occasion, the people and the details that make it personal.</p></div></article>
+          <article class="value-row reveal delay-1"><span>02</span><div><h3>Clarity</h3><p>Clear communication and a considered approach at every stage.</p></div></article>
+          <article class="value-row reveal delay-2"><span>03</span><div><h3>Commitment</h3><p>Taking responsibility for the work and treating every occasion with attention.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div>
+          <p class="section-label reveal">Get in touch</p>
+          <h2 id="contact-title" class="reveal delay-1">Let’s start with a <em>conversation.</em></h2>
+          <p class="lead reveal delay-2">For general information about Abbas Fireworks and its event-organizing work, reach out through the contact details below.</p>
+        </div>
+        <div class="contact-side reveal delay-2">
+          <p>For enquiries and general information</p>
+          <a class="whatsapp-link" id="whatsappLink" href="#" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.8 11.8 0 0 0 12.12 0C5.58 0 .25 5.32.25 11.87c0 2.1.55 4.15 1.6 5.96L.15 24l6.33-1.66a11.9 11.9 0 0 0 5.64 1.44h.01c6.54 0 11.87-5.33 11.87-11.87a11.8 11.8 0 0 0-3.48-8.43ZM12.13 21.76a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.67-.24-.38a9.86 9.86 0 0 1-1.52-5.24c0-5.46 4.45-9.91 9.92-9.91a9.85 9.85 0 0 1 7.02 2.91 9.85 9.85 0 0 1 2.9 7.02c0 5.47-4.45 9.92-9.92 9.92Zm5.44-7.43c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.47-2.4-1.49-.89-.8-1.49-1.78-1.66-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.5 1.7.64.72.23 1.37.2 1.89.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
+            <span>Contact on WhatsApp ↗</span>
+          </a>
+          <p class="contact-pending" id="contactPending">WhatsApp contact details will be added here.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="wordmark" href="#top">ABBAS <span>FIREWORKS</span></a>
+    <span>Events & celebrations · Faisalabad, Pakistan</span>
+    <span>© <span id="year"></span> Abbas Fireworks</span>
+  </footer>
+
+  <script>
+    (() => {
+      const header = document.getElementById('header');
+      const toggle = document.getElementById('menuToggle');
+      const nav = document.getElementById('navigation');
+      const progress = document.getElementById('progress');
+      const year = document.getElementById('year');
+      year.textContent = new Date().getFullYear();
+
+      // Add the company's WhatsApp number here in international format, digits only.
+      const WHATSAPP_NUMBER = '';
+      const waLink = document.getElementById('whatsappLink');
+      const pending = document.getElementById('contactPending');
+      if (WHATSAPP_NUMBER) {
+        waLink.href = 'https://wa.me/' + WHATSAPP_NUMBER;
+        waLink.style.display = 'inline-flex';
+        pending.hidden = true;
+      }
+
+      const closeMenu = () => {
+        header.classList.remove('menu-open');
+        document.body.classList.remove('menu-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open navigation');
+      };
+      toggle.addEventListener('click', () => {
+        const open = !header.classList.contains('menu-open');
+        header.classList.toggle('menu-open', open);
+        document.body.classList.toggle('menu-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      });
+      nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+      document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+
+      let ticking = false;
+      const updateScroll = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? window.scrollY / max : 0;
+        progress.style.width = (ratio * 100) + '%';
+        header.classList.toggle('scrolled', window.scrollY > 30);
+        ticking = false;
+      };
+      window.addEventListener('scroll', () => {
+        if (!ticking) { window.requestAnimationFrame(updateScroll); ticking = true; }
+      }, { passive: true });
+      updateScroll();
+
+      const items = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+        items.forEach(item => observer.observe(item));
+      } else {
+        items.forEach(item => item.classList.add('visible'));
+      }
+    })();
+  </script>
+</body>
+</html>
