@@ -1,65 +1,305 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#17191e">
-<title>Abbas Fireworks | Official Information</title>
-<meta name="description" content="Official information, company profile and safety-first policy for Abbas Fireworks.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abbas Fireworks | Premium Brand Experience</title>
+<meta name="description" content="Abbas Fireworks: company background, brand philosophy, visual identity, safety and responsibility, and general contact information.">
+<meta property="og:title" content="Abbas Fireworks">
+<meta property="og:description" content="A premium digital brand experience for Abbas Fireworks.">
+<meta name="theme-color" content="#121212">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#17191e;--surface:#202329;--card:#262a31;--line:#3a4049;--text:#f5f5f2;--muted:#b4bac3;--gold:#facc15;--gold-soft:#3a331b}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 "Segoe UI",Arial,sans-serif}
-a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-header{position:sticky;top:0;z-index:5;background:#17191eeb;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.head{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-size:1.22rem;font-weight:900;letter-spacing:-.5px}.brand span,.gold{color:var(--gold)}
-nav{display:flex;align-items:center;gap:26px;font-size:.92rem;color:var(--muted)}nav a:hover{color:var(--gold)}
-.hero{padding:76px 0 54px}.hero-box{position:relative;overflow:hidden;padding:clamp(32px,7vw,76px);border:1px solid #514729;border-radius:28px;background:radial-gradient(ellipse at 88% 10%,#5a491c66,transparent 38%),linear-gradient(135deg,#292b2d,#202329 65%);box-shadow:0 24px 70px #0004}
-.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-size:.76rem;font-weight:800;letter-spacing:2.5px;text-transform:uppercase}.kicker:before{content:"";width:24px;height:2px;background:var(--gold)}
-h1{max-width:760px;margin:20px 0 18px;font-size:clamp(2.7rem,7vw,5.6rem);line-height:.99;letter-spacing:-3px}h1 span{color:var(--gold)}
-.lead{max-width:690px;color:#c1c6ce;font-size:1.08rem}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--gold);font-weight:750;font-size:.9rem}.btn.primary{background:var(--gold);color:#17191e}.btn.secondary{background:transparent;color:var(--text)}.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
-.notice{margin-top:28px;padding:17px 20px;border:1px solid #655522;border-left:4px solid var(--gold);border-radius:12px;background:#302b1d;color:#f2e8bf;font-size:.92rem}
-section.content{padding:34px 0 58px}.section-head{max-width:720px;margin-bottom:24px}.section-head .kicker{margin-bottom:8px}h2{margin:0 0 10px;font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:-1px}.section-head p,.card p{margin:0;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{min-height:210px;padding:28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#292d34,#22262c)}.card .num{display:block;margin-bottom:22px;color:var(--gold);font-size:.78rem;font-weight:800;letter-spacing:2px}.card h3{margin:0 0 9px;font-size:1.15rem}
-.policy{display:grid;grid-template-columns:1fr 1fr;gap:18px}.policy .card{min-height:0}.policy h3{color:var(--gold)}
-.contact{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(26px,5vw,46px);border:1px solid #5b4b22;border-radius:22px;background:linear-gradient(120deg,#302b1d,#24272d)}.contact p{margin:0;color:#c8c3b2;max-width:620px}
-footer{margin-top:40px;border-top:1px solid var(--line);padding:28px 0 38px;color:#9299a4;font-size:.88rem}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.policy{grid-template-columns:1fr}.contact{align-items:flex-start;flex-direction:column}}
-@media(max-width:560px){.wrap{width:min(100% - 28px,1120px)}.head{min-height:68px;align-items:flex-start;flex-direction:column;justify-content:center;gap:7px;padding:12px 0}nav{gap:17px;font-size:.84rem}.hero{padding:28px 0 30px}.hero-box{border-radius:20px}h1{letter-spacing:-1.8px}.grid{grid-template-columns:1fr}.card{min-height:0}.actions .btn{width:100%}.foot{flex-direction:column}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+:root{
+  --ink:#121212;--ink-2:#1B1A18;--ink-3:#242220;
+  --ivory:#F3EDE2;--ivory-dim:#BDB6A8;
+  --gold:#C9A96E;--gold-dim:#8E7449;
+  --line:rgba(243,237,226,.12);
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --pad:clamp(20px,5vw,72px);
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--ivory);font-family:var(--sans);font-weight:300;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--gold);color:var(--ink);padding:8px 14px;z-index:99}
+.skip:focus{left:8px}
+
+/* Navigation */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad);transition:background .5s var(--ease),padding .5s var(--ease),border-color .5s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(18,18,18,.92);backdrop-filter:blur(8px);padding:14px var(--pad);border-color:var(--line)}
+.brand{font-family:var(--sans);font-size:17px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ivory)}
+.brand span{color:var(--ivory)}
+.links{display:flex;gap:clamp(18px,3vw,40px);list-style:none}
+.links a{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ivory-dim);position:relative;padding:6px 0;transition:color .3s}
+.links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:width .5s var(--ease)}
+.links a:hover,.links a[aria-current="true"]{color:var(--ivory)}
+.links a:hover::after,.links a[aria-current="true"]::after{width:100%}
+.menu-btn{display:none;background:none;border:0;color:var(--ivory);width:44px;height:44px;cursor:pointer}
+.menu-btn span{display:block;width:24px;height:1px;background:var(--ivory);margin:7px auto;transition:transform .4s var(--ease)}
+
+/* Hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;padding:0 var(--pad) clamp(64px,10vh,120px)}
+.hero-art{position:absolute;inset:0;background:
+  radial-gradient(60% 50% at 72% 30%,rgba(201,169,110,.22),transparent 70%),
+  radial-gradient(40% 40% at 20% 80%,rgba(201,169,110,.08),transparent 70%),
+  linear-gradient(180deg,#0E0E0D 0%,#1A1816 60%,#121212 100%);}
+.hero-arc{position:absolute;right:-12vw;top:8vh;width:min(70vw,760px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(201,169,110,.28);transform:translateZ(0);will-change:transform}
+.hero-arc.two{width:min(52vw,560px);top:calc(8vh + 90px);right:calc(-12vw + 100px);border-color:rgba(243,237,226,.10)}
+.hero-arc.three{width:min(34vw,360px);top:calc(8vh + 200px);right:calc(-12vw + 200px);border-color:rgba(201,169,110,.18)}
+.hero-grain{position:absolute;inset:0;opacity:.06;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.hero-content{position:relative;max-width:980px}
+.eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:28px;display:flex;align-items:center;gap:16px}
+.eyebrow::before{content:"";width:48px;height:1px;background:var(--gold)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,9vw,128px);line-height:.95;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--gold)}
+.hero-lede{margin-top:32px;max-width:520px;font-size:clamp(16px,1.6vw,19px);color:var(--ivory-dim)}
+.scroll-cue{position:absolute;right:var(--pad);bottom:clamp(64px,10vh,120px);display:flex;flex-direction:column;align-items:center;gap:14px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--ivory-dim);writing-mode:vertical-rl}
+.scroll-cue i{display:block;width:1px;height:70px;background:var(--line);position:relative;overflow:hidden}
+.scroll-cue i::after{content:"";position:absolute;inset:0;background:var(--gold);animation:drip 2.4s var(--ease) infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* Gallery */
+.gal-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:56px}
+.gal-head .body{max-width:360px}
+.gallery-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(150px,19vw,250px);grid-auto-flow:dense;gap:clamp(10px,1.6vw,20px)}
+.shot{position:relative;overflow:hidden;margin:0;cursor:zoom-in;background:var(--bg);outline:none}
+.shot .art{position:absolute;inset:0;transition:transform 1.4s var(--ease)}
+.shot .art::before{content:"";position:absolute;width:42%;aspect-ratio:1;left:22%;top:20%;border-radius:50%;border:1px solid rgba(201,169,110,.32);box-shadow:0 0 70px rgba(201,169,110,.10);transition:box-shadow .9s var(--ease),border-color .9s var(--ease)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,12,11,.88) 0%,rgba(12,12,11,0) 52%);pointer-events:none}
+.shot figcaption{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:20px 22px;display:flex;flex-direction:column;gap:4px}
+.shot .n{font-size:11px;letter-spacing:.24em;color:var(--gold)}
+.shot b{font-family:var(--serif);font-weight:400;font-size:clamp(18px,1.6vw,22px);color:var(--ivory)}
+.shot:hover .art,.shot:hover img,.shot:focus-visible .art,.shot:focus-visible img{transform:scale(1.06)}
+.shot:hover .art::before,.shot:focus-visible .art::before{border-color:rgba(201,169,110,.7);box-shadow:0 0 90px rgba(201,169,110,.25)}
+.shot:focus-visible{box-shadow:0 0 0 1px var(--gold) inset}
+.lb{width:min(92vw,1080px);padding:0;border:1px solid var(--line);background:var(--ink-2);color:var(--ivory)}
+.lb::backdrop{background:rgba(8,8,8,.92)}
+.lb-art{aspect-ratio:4/3;position:relative}
+.lb-art::before{content:"";position:absolute;width:38%;aspect-ratio:1;left:31%;top:26%;border-radius:50%;border:1px solid rgba(201,169,110,.35)}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;gap:16px}
+.lb-bar p{font-family:var(--serif);font-size:22px}
+.lb-close{background:none;border:1px solid var(--line);color:var(--ivory);width:44px;height:44px;font-size:22px;cursor:pointer;transition:border-color .3s,color .3s}
+.lb-close:hover{border-color:var(--gold);color:var(--gold)}
+@media (max-width:760px){.gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}.shot{grid-column:span 1!important;grid-row:span 1!important}.shot.wide{grid-column:span 2!important}}
+
+/* Glowing dot field (fixed, behind content) */
+.dots{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.dot{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:var(--gold);box-shadow:0 0 calc(var(--s)*4) var(--gold),0 0 calc(var(--s)*9) rgba(201,169,110,.35);opacity:var(--o);animation:twinkle var(--d) ease-in-out var(--delay) infinite alternate}
+@keyframes twinkle{from{opacity:.05;transform:scale(.7)}to{opacity:var(--o);transform:scale(1.25)}}
+.dot.drift{animation:twinkle var(--d) ease-in-out var(--delay) infinite alternate,float var(--f) ease-in-out infinite alternate}
+@keyframes float{from{translate:0 0}to{translate:var(--dx) var(--dy)}}
+
+/* Entrance */
+.rise{opacity:0;transform:translateY(28px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rise.in,.no-js .rise{opacity:1;transform:none}
+.hero .rise:nth-child(2){transition-delay:.15s}
+.hero .rise:nth-child(3){transition-delay:.3s}
+.hero .rise:nth-child(4){transition-delay:.45s}
+
+/* Sections */
+section{position:relative;padding:clamp(96px,14vh,180px) var(--pad)}
+.wrap{max-width:1240px;margin:0 auto}
+.label{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.4vw,76px);line-height:1.05;margin-bottom:28px}
+h2 em{color:var(--gold);font-style:italic}
+p.body{color:var(--ivory-dim);max-width:640px;font-size:clamp(16px,1.4vw,18px)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,120px);align-items:center}
+.rule{height:1px;background:var(--line);margin:0 var(--pad)}
+
+/* About */
+.about-visual{aspect-ratio:4/5;position:relative;background:linear-gradient(160deg,#2A2722,#141311);overflow:hidden}
+.about-visual::before{content:"";position:absolute;width:70%;aspect-ratio:1;left:15%;top:18%;border-radius:50%;border:1px solid rgba(201,169,110,.35)}
+.about-visual::after{content:"";position:absolute;width:45%;aspect-ratio:1;left:30%;top:33%;border-radius:50%;background:radial-gradient(circle,rgba(201,169,110,.35),transparent 70%)}
+.caption{margin-top:14px;font-size:12px;color:var(--ivory-dim);letter-spacing:.06em}
+.placeholder{color:var(--gold-dim);font-style:italic}
+.facts{list-style:none;margin-top:44px;border-top:1px solid var(--line)}
+.facts li{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts li span:first-child{color:var(--ivory-dim)}
+
+/* Philosophy: sticky storytelling */
+.philo{background:var(--ink-2)}
+.philo-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,7vw,120px)}
+.philo-sticky{position:sticky;top:30vh;align-self:start}
+.pillars{display:grid;gap:clamp(64px,12vh,120px)}
+.pillar{border-left:1px solid var(--gold);padding-left:28px}
+.pillar .num{font-family:var(--serif);font-size:20px;color:var(--gold);font-style:italic}
+.pillar h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,40px);margin:10px 0 14px}
+.pillar p{color:var(--ivory-dim);max-width:480px}
+
+/* Visual identity */
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,2vw,28px)}
+.tile{position:relative;overflow:hidden;background:var(--ink-3);min-height:220px}
+.tile.a{grid-column:span 7;min-height:460px;background:linear-gradient(120deg,#2B2823,#131211)}
+.tile.b{grid-column:span 5;min-height:460px;background:linear-gradient(200deg,#1E1C19,#0F0F0E)}
+.tile.c{grid-column:span 4;min-height:300px;background:linear-gradient(90deg,#171614,#2E2A24)}
+.tile.d{grid-column:span 8;min-height:300px;background:linear-gradient(0deg,#1A1816,#24211D)}
+.tile .inner{position:absolute;inset:0;will-change:transform}
+.tile::after{content:"";position:absolute;left:14%;top:22%;width:44%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(201,169,110,.3)}
+.tile.b::after{left:40%;top:46%;width:30%}
+.tile .tag{position:absolute;left:20px;bottom:18px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ivory-dim)}
+.palette{display:flex;gap:0;margin-top:56px;border:1px solid var(--line)}
+.swatch{flex:1;padding:26px 20px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12px;letter-spacing:.06em}
+.swatch b{font-family:var(--serif);font-weight:500;font-size:19px;letter-spacing:0;margin-bottom:4px}
+.type-spec{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.type-spec div{border-top:1px solid var(--line);padding-top:18px}
+.type-spec .sample{font-family:var(--serif);font-size:34px;line-height:1.1;margin-bottom:8px}
+.type-spec small{color:var(--ivory-dim);font-size:13px}
+
+/* Safety */
+.safety{background:var(--ink-2)}
+.safety-list{list-style:none;display:grid;gap:0;border-top:1px solid var(--line)}
+.safety-list li{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:26px 0;border-bottom:1px solid var(--line)}
+.safety-list .n{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:20px}
+.safety-list h3{font-weight:400;font-size:16px;letter-spacing:.02em;margin-bottom:6px;color:var(--ivory)}
+.safety-list p{color:var(--ivory-dim);font-size:15px}
+.notice{margin-top:44px;padding:26px 28px;border:1px solid var(--gold-dim);font-size:14px;color:var(--ivory-dim);max-width:720px}
+.notice strong{color:var(--gold);font-weight:500}
+
+/* Contact */
+.contact-list{list-style:none;margin-top:36px;display:grid;gap:0}
+.contact-list li{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.contact-list li:last-child{border-bottom:1px solid var(--line)}
+.contact-list .k{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);padding-top:4px}
+.contact-list .v{font-family:var(--serif);font-size:22px}
+.contact-list a{border-bottom:1px solid var(--gold-dim);transition:border-color .3s,color .3s}
+.contact-list a:hover{color:var(--gold);border-color:var(--gold)}
+
+footer{padding:40px var(--pad) 48px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;font-size:12px;color:var(--ivory-dim);letter-spacing:.06em}
+footer .brand{font-size:16px}
+
+/* Responsive */
+@media (max-width:960px){
+  .split,.philo-grid{grid-template-columns:1fr}
+  .philo-sticky{position:relative;top:auto}
+  .tile.a,.tile.b,.tile.c,.tile.d{grid-column:span 12;min-height:320px}
+  .about-visual{aspect-ratio:4/3}
+}
+@media (max-width:760px){
+  .menu-btn{display:block}
+  .links{position:fixed;inset:0;background:var(--ink);flex-direction:column;justify-content:center;align-items:center;gap:30px;opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
+  .links a{font-size:14px}
+  .nav.open .links{opacity:1;pointer-events:auto}
+  .nav.open .menu-btn span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .nav.open .menu-btn span:nth-child(2){opacity:0}
+  .nav.open .menu-btn span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+  .scroll-cue{display:none}
+  .palette{flex-wrap:wrap}
+  .swatch{flex:1 1 50%;min-height:120px}
+  .type-spec{grid-template-columns:1fr}
+  .contact-list li{grid-template-columns:1fr;gap:4px}
+  .safety-list li{grid-template-columns:40px 1fr}
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .rise{opacity:1;transform:none}
+  .hero-arc,.tile .inner{transform:none!important}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap head"><a class="brand" href="#top" aria-label="Abbas Fireworks home">ABBAS <span>FIREWORKS</span></a><nav aria-label="Main navigation"><a href="#about">About</a><a href="#policy">Our Policy</a><a href="#safety">Safety</a><a href="#contact">Contact</a></nav></div></header>
-<main id="top">
-<div class="wrap">
-<section class="hero"><div class="hero-box">
-<div class="kicker">Official Information</div>
-<h1>Abbas <span>Fireworks.</span></h1>
-<p class="lead">A central place for approved company information, responsible-business commitments and safety-first guidance.</p>
-<div class="actions"><a class="btn primary" href="#about">Explore Information</a><a class="btn secondary" href="#safety">Read Safety Notice</a></div>
-<div class="notice"><strong>Website notice:</strong> This is an informational page only. It does not list products, accept orders, arrange sales or delivery, or collect payments.</div>
-</div></section>
-<section class="content" id="about"><div class="section-head"><div class="kicker">About the business</div><h2>Company information</h2><p>Owner-approved details will be added after verification. No unconfirmed claims, certifications or business credentials are published on this page.</p></div>
-<div class="grid">
-<article class="card"><span class="num">01 / PROFILE</span><h3>About Abbas Fireworks</h3><p>This section is reserved for the owner’s verified company introduction, background and approved public profile.</p></article>
-<article class="card"><span class="num">02 / COMMITMENT</span><h3>Responsible communication</h3><p>Public information should be accurate, transparent and consistent with applicable laws and official guidance.</p></article>
-<article class="card"><span class="num">03 / UPDATES</span><h3>Official announcements</h3><p>Verified business notices and general updates may be published here when supplied and approved by the owner.</p></article>
-</div></section>
-<section class="content" id="policy"><div class="section-head"><div class="kicker">Website scope</div><h2>Our online information policy</h2><p>This website is intentionally limited to general information and does not provide transaction or fulfilment services.</p></div>
-<div class="policy">
-<article class="card"><h3>What this website provides</h3><p>General company information, approved announcements, legal-compliance notices and safety-first public guidance.</p></article>
-<article class="card"><h3>What this website does not provide</h3><p>No product catalogue, pricing, shopping cart, checkout, order intake, payment processing, sales enquiries or delivery arrangements.</p></article>
-</div></section>
-<section class="content" id="safety"><div class="section-head"><div class="kicker">Safety first</div><h2>Safety and legal awareness</h2><p>Fireworks are hazardous and can cause serious injury, fires and property damage. Safety and legal compliance must always take priority.</p></div>
-<div class="policy">
-<article class="card"><h3>Follow official guidance</h3><p>Observe all applicable local laws, restrictions and instructions issued by relevant authorities. Do not rely on this website as a substitute for official guidance.</p></article>
-<article class="card"><h3>Keep children away</h3><p>Fireworks and related hazardous materials are not toys. Keep children and other unauthorised people away from them.</p></article>
-<article class="card"><h3>Do not handle unsafe items</h3><p>Do not handle damaged, unidentified or malfunctioning fireworks. Leave hazardous situations to appropriately qualified emergency or safety professionals.</p></article>
-<article class="card"><h3>Emergency situations</h3><p>If there is an immediate danger, move away and contact the appropriate local emergency service. Do not attempt to manage a hazardous incident yourself.</p></article>
-</div></section>
-<section class="content" id="contact"><div class="contact"><div><div class="kicker">Contact information</div><h2>Official details coming soon</h2><p>Owner-approved business contact details will be published here once verified. Temporary placeholders are not displayed as real contact information.</p></div></div></section>
-</div>
-</main>
-<footer><div class="wrap foot"><span>© 2026 Abbas Fireworks. Official information page.</span><span>Informational website · No sales or order services</span></div></footer>
-</body>
-</html>
+<div class="dots" id="dots" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a href="#top" class="brand">Abbas <span>Fireworks</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span><span></span></button>
+  <nav aria-label="Primary">
+    <ul class="links" id="links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#philosophy">Philosophy</a></li>
+      <li><a href="#identity">Identity</a></li>
+      <li><a href="#safety">Safety</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top" aria-labelledby="hero-title" style="padding-top:0">
+  <div class="hero-art" aria-hidden="true"></div>
+  <div class="hero-arc" data-parallax="-0.08" aria-hidden="true"></div>
+  <div class="hero-arc two" data-parallax="-0.14" aria-hidden="true"></div>
+  <div class="hero-arc three" data-parallax="-0.2" aria-hidden="true"></div>
+  <div class="hero-grain" aria-hidden="true"></div>
+  <div class="hero-content">
+    <p class="eyebrow rise">Established 1990 · Faisalabad, Pakistan</p>
+    <h1 id="hero-title" class="rise">Light, <em>composed</em><br>with care.</h1>
+    <p class="hero-lede rise">Abbas Fireworks presents its story, its standards, and its commitment to responsible public communication.</p>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">Scroll<i></i></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" aria-labelledby="about-title">
+  <div class="wrap split">
+    <div class="rise">
+      <div class="about-visual" role="img" aria-label="Abstract composition placeholder"></div>
+      <p class="caption"><span class="placeholder">[Replace with approved company photography]</span></p>
+    </div>
+    <div>
+      <p class="label rise">About the Company</p>
+      <h2 id="about-title" class="rise">A name built on <em>reputation</em>, not noise.</h2>
+      <p class="body rise">Established in 1990 in Faisalabad, Punjab, Pakistan, Abbas Fireworks runs its own production setup at scale, supporting wholesale, white-label, and retail work with a team of 50+ members.</p>
+      <ul class="facts rise" aria-label="Company details">
+        <li><span>Founded</span><span>1990</span></li>
+        <li><span>Headquarters</span><span>Faisalabad, Punjab, Pakistan</span></li>
+        <li><span>Team</span><span>50+ members</span></li>
+        <li><span>License No.</span><span>67/90</span></li>
+        <li><span>Operations</span><span>Production · Wholesale · White-label · Retail</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="rule" aria-hidden="true"></div>
+
+<!-- PHILOSOPHY -->
+<section class="philo" id="philosophy" aria-labelledby="philo-title">
+  <div class="wrap philo-grid">
+    <div class="philo-sticky">
+      <p class="label rise">Brand Philosophy</p>
+      <h2 id="philo-title" class="rise">Three principles, <em>held</em> steadily.</h2>
+      <p class="body rise">The brand rests on quality, responsibility, and professionalism. Each principle below is a commitment we intend to meet in every public interaction.</p>
+    </div>
+    <div class="pillars">
+      <article class="pillar rise">
+        <p class="num">i.</p>
+        <h3>Quality</h3>
+        <p>Careful presentation, consistent standards, and attention to detail in everything we publish and show.</p>
+      </article>
+      <article class="pillar rise">
+        <p class="num">ii.</p>
+        <h3>Responsibility</h3>
+        <p>Clear, accurate communication that respects the law, the community, and the people we serve.</p>
+      </article>
+      <article class="pillar rise">
+        <p class="num">iii.</p>
+        <h3>Professionalism</h3>
+        <p>Honest dealings, prompt replies, and a calm, respectful voice in every channel.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- VISUAL IDENTITY -->
+<section id="identity" aria-labelledby="identity-title">
+  <div class="wrap">
+    <p class="label rise">Visual Identity</p>
+    <h2 id="identity-title" class="rise">Restraint, <em>light</em>, and depth.</h2>
+    <p class="body rise">A deep charcoal foundation, ivory type, and champagne-gold accents form the visual language. Imagery is composed with generous space and cinematic lighting.</p>
+
+    <div class="palette rise" role="list" aria-label="Colour palette">
+      <div class="swatch" role="listitem" style="background:#121212"><b>Charcoal</b>#121212</div>
+      <div class="swatch" role="listitem" style="background:#1B1A18"><b>
