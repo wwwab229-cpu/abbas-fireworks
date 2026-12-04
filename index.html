@@ -249,6 +249,21 @@ html{scroll-padding-top:96px}
  .footer-bottom{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:7px!important;padding-top:15px!important;font-size:8px!important;line-height:1.6}
 }
 
+/* Refined AMM partner mark sizing and alignment. */
+.footer-credit{align-items:flex-end!important;gap:7px!important}
+.footer-amm-link{width:126px!important;max-width:126px!important;min-height:38px!important;height:38px!important;display:flex!important;align-items:center!important;justify-content:flex-end!important}
+.footer-amm-link img{display:block!important;width:126px!important;max-width:100%!important;height:38px!important;max-height:38px!important;object-fit:contain!important;object-position:right center!important}
+.footer-credit-note{text-align:right!important;line-height:1.4!important}
+@media(max-width:900px){
+ .footer-credit{align-items:flex-start!important}
+ .footer-amm-link{justify-content:flex-start!important}
+ .footer-amm-link img{object-position:left center!important}
+ .footer-credit-note{text-align:left!important}
+}
+@media(max-width:640px){
+ .footer-amm-link{width:112px!important;max-width:112px!important;height:34px!important;min-height:34px!important}
+ .footer-amm-link img{width:112px!important;height:34px!important;max-height:34px!important}
+}
 </style>
 </head>
 <body>
