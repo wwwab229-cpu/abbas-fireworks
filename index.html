@@ -183,6 +183,36 @@
   .gallery-frame{width:145px!important;height:198px!important}
 }
 
+
+/* Fixed header and organized footer — layout-only refinement. */
+html{scroll-padding-top:96px}
+.header{position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:auto!important;height:82px!important;background:rgba(37,41,48,.94)!important;border-bottom:1px solid #ffffff24!important;box-shadow:0 8px 24px rgba(12,15,20,.12);z-index:1000!important}
+.hero{padding-top:112px!important}
+.footer{padding-top:42px!important;padding-bottom:20px!important}
+.footer-main{display:grid!important;grid-template-columns:minmax(180px,.8fr) minmax(180px,1fr) minmax(280px,1.5fr)!important;align-items:center!important;gap:24px!important;padding-bottom:26px!important}
+.footer-main>.wordmark{justify-self:start}
+.footer-tag{justify-self:center;text-align:center;font-size:15px!important;line-height:1.5}
+.footer-nav{justify-content:flex-end!important;gap:12px 20px!important}
+.footer-nav a{font-size:9px!important;letter-spacing:.1em!important;transition:color .2s ease}
+.footer-nav a:hover{color:#fff}
+.footer-bottom{padding-top:18px!important;align-items:center!important;font-size:9px!important}
+@media(max-width:900px){
+ .footer-main{grid-template-columns:1fr 1fr!important;gap:20px!important}
+ .footer-tag{justify-self:end;text-align:right}
+ .footer-nav{grid-column:1/-1;justify-content:flex-start!important;padding-top:6px}
+}
+@media(max-width:640px){
+ .header{height:70px!important}
+ .hero{padding-top:88px!important}
+ .nav{top:70px!important}
+ .footer{padding:30px 20px 18px!important}
+ .footer-main{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:17px!important;padding-bottom:20px!important}
+ .footer-tag{justify-self:auto;text-align:left;font-size:14px!important}
+ .footer-nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px!important;width:100%;padding-top:4px}
+ .footer-nav a{font-size:9px!important;padding:3px 0}
+ .footer-bottom{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:7px!important;padding-top:15px!important;font-size:8px!important;line-height:1.6}
+}
+
 </style>
 </head>
 <body>
