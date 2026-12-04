@@ -121,6 +121,49 @@
   .gallery-frame:hover .uiv-stack{transform:none}
 }
 
+
+/* Refinement: remove layered outlines for a cleaner premium photo gallery. */
+.gallery-frame{
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  border-radius:16px!important;
+  overflow:visible!important;
+}
+.gallery-inner{
+  border:0!important;
+  background:transparent!important;
+  border-radius:16px!important;
+  overflow:visible!important;
+}
+.uiv-stack{inset:0!important}
+.uiv-sheet{display:none!important}
+.uiv-art{
+  inset:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:16px!important;
+  overflow:hidden!important;
+  background:transparent!important;
+  box-shadow:0 12px 26px rgba(12,15,20,.30)!important;
+}
+.uiv-art img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border:0!important;
+  border-radius:16px!important;
+}
+@media(max-width:900px){
+  .gallery-frame{padding:0!important}
+}
+@media(max-width:640px){
+  .gallery-frame,.gallery-inner,.uiv-art,.uiv-art img{border-radius:13px!important}
+  .uiv-stack{inset:0!important}
+}
+
 </style>
 </head>
 <body>
