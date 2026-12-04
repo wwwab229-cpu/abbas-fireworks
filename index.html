@@ -164,6 +164,25 @@
   .uiv-stack{inset:0!important}
 }
 
+
+/* Gallery refinement: larger photos and uninterrupted desktop carousel. */
+.gallery-frame{
+  width:clamp(190px,17vw,260px)!important;
+  height:clamp(260px,23vw,340px)!important;
+}
+.rainbow-track{
+  animation:galleryMove 58s linear infinite;
+}
+.rainbow-viewport:hover .rainbow-track{
+  animation-play-state:running;
+}
+@media(max-width:900px){
+  .gallery-frame{width:180px!important;height:246px!important}
+}
+@media(max-width:640px){
+  .gallery-frame{width:145px!important;height:198px!important}
+}
+
 </style>
 </head>
 <body>
