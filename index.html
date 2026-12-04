@@ -272,11 +272,11 @@ html{scroll-padding-top:96px}
   .gallery-frame:hover .uiv-art img{transform:scale(1.045)}
   .contact-link:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(30,34,40,.14)}
 }
-.about-facts .fact{transition:transform .55s cubic-bezier(.2,.7,.2,1),border-color .35s ease}
-.about-panel.reveal.is-visible .about-facts .fact{transform:translateY(0)}
-.about-panel.reveal .about-facts .fact{transform:translateY(8px)}
-.about-panel.reveal.is-visible .about-facts .fact:nth-child(2){transition-delay:.08s}
-.about-panel.reveal.is-visible .about-facts .fact:nth-child(3){transition-delay:.16s}
+.about-facts .about-fact{transition:transform .55s cubic-bezier(.2,.7,.2,1),border-color .35s ease}
+.about-panel.reveal.is-visible .about-facts .about-fact{transform:translateY(0)}
+.about-panel.reveal .about-facts .about-fact{transform:translateY(8px)}
+.about-panel.reveal.is-visible .about-facts .about-fact:nth-child(2){transition-delay:.08s}
+.about-panel.reveal.is-visible .about-facts .about-fact:nth-child(3){transition-delay:.16s}
 .principles .principle{transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .55s ease}
 .principles.reveal .principle{opacity:.72;transform:translateY(7px)}
 .principles.reveal.is-visible .principle{opacity:1;transform:translateY(0)}
@@ -285,7 +285,7 @@ html{scroll-padding-top:96px}
 .principles.reveal.is-visible .principle:nth-child(4){transition-delay:.24s}
 a:focus-visible,button:focus-visible{outline:2px solid #e2c77e;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){
-  .about-facts .fact,.principles .principle{opacity:1!important;transform:none!important;transition:none!important}
+  .about-facts .about-fact,.principles .principle{opacity:1!important;transform:none!important;transition:none!important}
   .uiv-art img{transition:none!important}
 }
 </style>
