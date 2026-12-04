@@ -80,6 +80,47 @@
 
 /* Mobile hero: show the complete source image without cropping. */
 @media(max-width:640px){.hero-glass.hero-image-only{min-height:0;aspect-ratio:3/2;background-size:contain;background-position:center;background-color:#252930}}
+
+/* Trial: premium glass gallery frames with slightly larger imagery. */
+.gallery-frame{
+  width:clamp(150px,16vw,218px);
+  height:clamp(204px,22vw,286px);
+  padding:8px;
+  overflow:visible;
+  border:1px solid rgba(255,255,255,.42);
+  border-radius:20px;
+  background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.055) 48%,rgba(15,18,24,.22));
+  box-shadow:0 18px 38px rgba(10,13,18,.38),inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(255,255,255,.08);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  perspective:900px;
+}
+.uiv-stack{inset:8px;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.uiv-sheet{display:none}
+.uiv-art{
+  inset:0;
+  border:1px solid rgba(255,255,255,.42);
+  border-radius:13px;
+  overflow:hidden;
+  padding:0;
+  background:#252930;
+  box-shadow:0 8px 20px rgba(10,13,18,.28),inset 0 1px 0 rgba(255,255,255,.22);
+}
+.uiv-art img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.gallery-frame:hover .uiv-stack,.gallery-frame:focus-within .uiv-stack{transform:translateY(-5px) scale(1.018)}
+.gallery-frame:hover .uiv-sheet,.gallery-frame:focus-within .uiv-sheet{transform:none}
+@media(max-width:900px){
+  .gallery-frame{width:170px;height:230px;padding:7px}
+  .uiv-stack{inset:7px}
+}
+@media(max-width:640px){
+  .gallery-frame{width:132px;height:180px;padding:6px;border-radius:17px}
+  .uiv-stack{inset:6px}
+  .uiv-art{border-radius:11px}
+  .uiv-art img{border-radius:10px}
+  .gallery-frame:hover .uiv-stack{transform:none}
+}
+
 </style>
 </head>
 <body>
