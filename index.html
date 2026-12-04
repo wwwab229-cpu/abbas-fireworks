@@ -213,6 +213,42 @@ html{scroll-padding-top:96px}
  .footer-bottom{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:7px!important;padding-top:15px!important;font-size:8px!important;line-height:1.6}
 }
 
+
+/* Premium footer structure with AMM Data Solutions credit. */
+.footer{padding:38px var(--pad) 18px!important;background:#252930!important}
+.footer-main{display:grid!important;grid-template-columns:minmax(190px,1fr) minmax(240px,1.15fr) minmax(190px,.85fr)!important;align-items:center!important;gap:34px!important;padding:0 0 28px!important;border-bottom:1px solid #ffffff24!important}
+.footer-brand{display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+.footer-brand .wordmark{font-size:17px}
+.footer-tag{margin:0!important;font:italic 14px/1.5 var(--serif)!important;color:#c7c8cc!important}
+.footer-links-wrap{display:flex;flex-direction:column;gap:14px}
+.footer-label{display:block;color:#aeb1b7;font:700 8px/1 var(--display);letter-spacing:.2em}
+.footer-nav{display:flex!important;justify-content:flex-start!important;align-items:center;gap:13px 18px!important;flex-wrap:wrap}
+.footer-nav a{font-size:9px!important;letter-spacing:.11em!important;color:#d0d1d4!important}
+.footer-nav a:hover{color:#e2c77e!important}
+.footer-credit{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.footer-amm-link{display:inline-flex;align-items:center;justify-content:flex-end;max-width:190px;min-height:54px}
+.footer-amm-link img{display:block;width:clamp(135px,14vw,170px);height:auto;max-height:58px;object-fit:contain;object-position:right center}
+.footer-credit-note{font-size:9px;letter-spacing:.04em;color:#b9bbc1;text-align:right}
+.footer-bottom{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:12px!important;padding-top:17px!important;color:#a5a8ae!important;font-size:8px!important;letter-spacing:.07em!important}
+@media(max-width:900px){
+ .footer-main{grid-template-columns:1fr 1fr!important;gap:25px!important}
+ .footer-credit{grid-column:1/-1;align-items:flex-start;padding-top:4px}
+ .footer-amm-link{justify-content:flex-start}
+ .footer-amm-link img{object-position:left center}
+ .footer-credit-note{text-align:left}
+}
+@media(max-width:640px){
+ .footer{padding:30px 20px 17px!important}
+ .footer-main{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:24px!important;padding-bottom:22px!important}
+ .footer-brand{gap:10px}
+ .footer-links-wrap{gap:13px}
+ .footer-nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 18px!important;width:100%}
+ .footer-nav a{font-size:9px!important;padding:3px 0}
+ .footer-credit{align-items:flex-start;padding-top:2px}
+ .footer-amm-link img{width:155px;max-height:55px}
+ .footer-bottom{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:7px!important;padding-top:15px!important;font-size:8px!important;line-height:1.6}
+}
+
 </style>
 </head>
 <body>
@@ -228,7 +264,28 @@ html{scroll-padding-top:96px}
 <section class="difference" id="difference"><div class="shell difference-grid"><div class="difference-copy reveal"><div class="eyebrow">THE ABBAS FIREWORKS APPROACH</div><h2>Quality in Every Detail. <em>Care in Every Experience.</em></h2><p>Thoughtful product selection, consistent quality and customer-focused service.</p></div><div class="principles reveal"><div class="principle"><small>01</small><div><strong>Thoughtful Product Selection</strong><p>Imported and locally sourced products, selected with care.</p></div></div><div class="principle"><small>02</small><div><strong>Customer-Focused Service</strong><p>A straightforward and helpful customer experience.</p></div></div><div class="principle"><small>03</small><div><strong>Experience That Keeps Evolving</strong><p>Established in 1990, continually moving forward.</p></div></div></div></div></section>
 <section class="contact-section" id="contact"><div class="shell contact-inner"><div><div class="eyebrow">CONNECT WITH ABBAS FIREWORKS</div><h2>Let’s make your next occasion memorable.</h2></div><a class="contact-link" href="https://wa.me/" aria-label="WhatsApp contact details to be configured"><svg class="whatsapp-mark" viewBox="0 0 32 32" role="img" aria-label="WhatsApp"><path fill="currentColor" d="M16.02 3.2A12.7 12.7 0 0 0 5.1 22.38L3.3 28.9l6.68-1.75A12.7 12.7 0 1 0 16.02 3.2Zm0 23.1c-1.95 0-3.86-.52-5.53-1.51l-.4-.24-3.96 1.04 1.06-3.86-.26-.4a10.35 10.35 0 1 1 9.09 4.97Zm5.68-7.75c-.31-.16-1.85-.91-2.14-1.02-.29-.1-.5-.16-.71.16-.21.31-.82 1.02-1 1.23-.19.21-.37.23-.68.08-.31-.16-1.32-.49-2.51-1.55-.93-.83-1.56-1.85-1.74-2.16-.18-.31-.02-.48.14-.64.14-.14.31-.37.47-.55.16-.19.21-.32.31-.53.11-.21.05-.4-.03-.55-.08-.16-.71-1.71-.97-2.34-.26-.61-.52-.53-.71-.54h-.61c-.21 0-.55.08-.84.4-.29.31-1.1 1.07-1.1 2.62s1.13 3.04 1.29 3.25c.16.21 2.22 3.39 5.38 4.75.75.32 1.34.52 1.8.66.76.24 1.45.21 2 .13.61-.09 1.85-.76 2.11-1.5.26-.73.26-1.36.18-1.5-.08-.13-.29-.21-.6-.37Z"/></svg>WHATSAPP CONTACT</a></div></section>
 </main>
-<footer class="footer"><div class="shell"><div class="footer-main"><a class="wordmark" href="#home">ABBAS<span>FIREWORKS</span></a><div class="footer-tag">A legacy of quality since 1990.</div><nav class="footer-nav"><a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#gallery">GALLERY</a><a href="#difference">OUR APPROACH</a><a href="#contact">CONTACT</a></nav></div><div class="footer-bottom"><span>© <span id="year"></span> ABBAS FIREWORKS. ALL RIGHTS RESERVED.</span><span>ESTABLISHED 1990</span></div></div></footer>
+<footer class="footer"><div class="shell">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a class="wordmark" href="#home">ABBAS<span>FIREWORKS</span></a>
+      <p class="footer-tag">A legacy of quality since 1990.</p>
+    </div>
+    <div class="footer-links-wrap">
+      <span class="footer-label">EXPLORE</span>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#gallery">GALLERY</a><a href="#difference">OUR APPROACH</a><a href="#contact">CONTACT</a>
+      </nav>
+    </div>
+    <div class="footer-credit">
+      <span class="footer-label">DIGITAL PARTNER</span>
+      <a class="footer-amm-link" href="https://amm-data-solutions-new.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="AMM Data Solutions website">
+        <img src="https://raw.githubusercontent.com/wwwab229-cpu/amm-data-solutions-new/main/assets/footer-logo/AMM_White_GoldLine_Transparent.png" alt="AMM Data Solutions" width="190" height="64" loading="lazy" decoding="async">
+      </a>
+      <span class="footer-credit-note">Website by AMM Data Solutions</span>
+    </div>
+  </div>
+  <div class="footer-bottom"><span>© <span id="year"></span> ABBAS FIREWORKS. ALL RIGHTS RESERVED.</span><span>ESTABLISHED 1990</span></div>
+</div></footer>
 <script>
 (()=>{const btn=document.getElementById('menuToggle'),nav=document.getElementById('mainNav');function close(returnFocus=false){nav.classList.remove('open');btn.textContent='☰';btn.setAttribute('aria-label','Open navigation menu');btn.setAttribute('aria-expanded','false');document.body.style.overflow='';if(returnFocus)btn.focus()}btn.addEventListener('click',()=>{const open=!nav.classList.contains('open');nav.classList.toggle('open',open);btn.textContent=open?'×':'☰';btn.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');btn.setAttribute('aria-expanded',String(open));document.body.style.overflow=open?'hidden':''});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>close()));window.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav.classList.contains('open'))close(true)});document.getElementById('year').textContent=new Date().getFullYear();
 if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('is-visible'))}})();
