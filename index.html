@@ -337,6 +337,49 @@ a:focus-visible,button:focus-visible{outline:2px solid #e2c77e;outline-offset:4p
 @media(prefers-reduced-motion:reduce){.af-enquiry-widget *{transition:none!important}}
 
 
+
+/* About section trial: isolated styles, preserving the rest of the website. */
+.ab-trial{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#1a1d23,#0e1014);color:#f5f2ea;padding:58px var(--pad) 62px}
+.ab-trial .shell{position:relative;z-index:1}
+.ab-trial-glow{position:absolute;z-index:-1;border-radius:50%;filter:blur(65px);pointer-events:none;opacity:.42}
+.ab-glow-one{width:300px;height:300px;right:-90px;top:-125px;background:#e8c27a38}
+.ab-glow-two{width:260px;height:260px;left:-85px;bottom:-125px;background:#ff9b6330}
+.ab-trial-content{max-width:1240px;margin:auto}
+.ab-trial-top{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,4vw,52px);align-items:start}
+.ab-trial-kicker{display:inline-flex;align-items:center;gap:10px;color:#e8c27a;font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;margin:0 0 15px}
+.ab-trial-kicker:before{content:"";width:26px;height:1px;background:#e8c27a}
+.ab-trial-story h2{font:500 clamp(38px,4.4vw,58px)/1.08 var(--serif);letter-spacing:-.025em;margin:0 0 16px;color:#f5f2ea}
+.ab-trial-story h2 em,.ab-trial-bottom h3 em{font-style:italic;background:linear-gradient(100deg,#fbe3a6,#e8c27a,#b5832f,#fbe3a6);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:abTrialShimmer 7s linear infinite}
+.ab-trial-lead{max-width:610px;color:#aab0bb;font-size:14px;line-height:1.8;margin:0}
+.ab-trial-lead strong{color:#f5f2ea;font-weight:600}
+.ab-trial-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:23px}
+.ab-trial-pillar{padding:14px 12px;border:1px solid #ffffff18;border-radius:13px;background:#ffffff08;transition:transform .25s,border-color .25s}
+.ab-trial-pillar:hover{transform:translateY(-3px);border-color:#e8c27a70}
+.ab-trial-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#e8c27a1c;color:#e8c27a;font-size:20px;line-height:1}
+.ab-trial-pillar h3{font:600 12px/1.35 var(--display);margin:10px 0 5px;color:#f5f2ea}
+.ab-trial-pillar p{font-size:11px;line-height:1.5;color:#aab0bb;margin:0}
+.ab-trial-panel-wrap{position:relative;border-radius:18px;padding:1px;overflow:hidden;background:conic-gradient(from 0deg,#ffffff18,#e8c27a,#ff9b63,#ffffff18)}
+.ab-trial-panel{border-radius:17px;overflow:hidden;background:#14171c}
+.ab-trial-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 19px;border-bottom:1px solid #ffffff17}
+.ab-trial-panel-head h3{font:500 20px var(--serif);margin:0;color:#f5f2ea}
+.ab-trial-panel-head span{font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#e8c27a}
+.ab-trial-row{display:grid;grid-template-columns:34px 1fr;gap:13px;align-items:center;padding:13px 19px;border-bottom:1px solid #ffffff14;transition:background .25s}
+.ab-trial-row:last-child{border-bottom:0}
+.ab-trial-row:hover{background:#e8c27a0c}
+.ab-trial-row small{display:block;color:#aab0bb;font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.ab-trial-row strong{display:block;color:#f5f2ea;font-size:14px;font-weight:600;margin-top:3px}
+.ab-trial-bottom{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:center;margin-top:29px;padding-top:23px;border-top:1px solid #ffffff1a}
+.ab-trial-bottom h3{font:500 25px/1.15 var(--serif);margin:0;color:#f5f2ea}
+.ab-trial-bottom p{font-size:11px;line-height:1.55;color:#aab0bb;margin:6px 0 0}
+.ab-trial-tags{display:flex;flex-wrap:wrap;gap:9px}
+.ab-trial-tags span{display:inline-flex;align-items:center;padding:9px 13px;border:1px solid #ffffff1b;border-radius:999px;background:#ffffff08;color:#e5e1dc;font-size:10px;font-weight:600}
+.ab-trial .ab-reveal{opacity:0;transform:translateY(13px);transition:opacity .65s ease,transform .65s ease}
+.ab-trial .ab-reveal.ab-in{opacity:1;transform:none}
+.ab-trial .ab-delay-one{transition-delay:.1s}.ab-trial .ab-delay-two{transition-delay:.2s}
+@keyframes abTrialShimmer{to{background-position:220% 0}}
+@media(max-width:900px){.ab-trial-top{grid-template-columns:1fr}.ab-trial-bottom{grid-template-columns:1fr;gap:15px}}
+@media(max-width:640px){.ab-trial{padding:46px 20px 49px}.ab-trial-story h2{font-size:clamp(38px,10vw,52px)}.ab-trial-lead{font-size:12px}.ab-trial-pillars{grid-template-columns:1fr}.ab-trial-pillar{display:grid;grid-template-columns:34px 1fr;column-gap:11px;align-items:center}.ab-trial-pillar .ab-trial-icon{grid-row:span 2}.ab-trial-pillar h3{margin:0 0 3px}.ab-trial-pillar p{grid-column:2}.ab-trial-row{padding:12px 15px}.ab-trial-bottom h3{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.ab-trial *, .ab-trial *:before,.ab-trial *:after{animation:none!important;transition:none!important}.ab-trial .ab-reveal{opacity:1;transform:none}}
 </style>
 <style>
 html{scroll-padding-top:100px}[id]{scroll-margin-top:100px}
@@ -365,7 +408,39 @@ html{scroll-padding-top:100px}[id]{scroll-margin-top:100px}
 <main>
 <section class="hero" id="home"><div class="hero-inner"><div class="hero-glass hero-image-only reveal" role="img" aria-label="Abbas Fireworks featured event photograph"></div></div></section>
 <section class="intro-strip" aria-labelledby="page-title"><div class="shell intro-strip-inner"><div><div class="eyebrow">A LEGACY OF QUALITY</div><h1 id="page-title">Abbas Fireworks <em>— Established 1990.</em></h1><p>Company information, capabilities and a legacy built in Faisalabad, Pakistan.</p></div><div class="intro-actions"><a class="button" href="#about">EXPLORE COMPANY <span aria-hidden="true">↗</span></a><a class="intro-secondary" href="#contact">GENERAL ENQUIRIES</a></div></div></section>
-<section class="info-section" id="about"><div class="shell"><div class="about-panel reveal"><div class="about-intro"><div class="eyebrow">ABOUT ABBAS FIREWORKS</div><h2>Experience behind every <em>detail.</em></h2><p>Established in 1990, Abbas Fireworks has developed a long-standing business presence in Faisalabad, Pakistan. This website presents the company background, its capabilities and general business information.</p><p>The company profile outlines its operational capabilities, business relationships and nationwide presence. For further company information or formal correspondence, visitors can contact the team directly.</p><div class="about-location"><span>LOCATION</span><strong>Faisalabad, Punjab, Pakistan</strong></div></div><div class="about-details"><div class="about-facts-wrap"><div class="about-subheading">COMPANY OVERVIEW</div><div class="about-legacy"><strong>Established</strong><i class="about-legacy-divider" aria-hidden="true"></i><div><span>Of Quality &amp; Experience</span><small>A Legacy Built Since 1990</small></div></div><div class="about-facts"><div class="about-fact"><strong>1990</strong><span>Established</span></div><div class="about-fact"><strong>50+</strong><span>Team Members</span></div><div class="about-fact"><strong>Pakistan</strong><span>Nationwide Delivery</span></div><div class="about-fact"><strong>67/90</strong><span>License Number</span></div></div></div><div class="about-capabilities-wrap"><div class="about-subheading">COMPANY PROFILE</div><div class="about-capabilities"><div class="capability"><span class="capability-icon" aria-hidden="true">◇</span><strong>Established 1990</strong></div><div class="capability"><span class="capability-icon" aria-hidden="true">▦</span><strong>50+ Team Members</strong></div><div class="capability"><span class="capability-icon" aria-hidden="true">⌂</span><strong>Faisalabad Based</strong></div><div class="capability"><span class="capability-icon" aria-hidden="true">▤</span><strong>Nationwide Presence</strong></div></div></div></div></div></div></section>
+<section class="info-section ab-trial" id="about" aria-labelledby="abTrialTitle">
+  <div class="shell">
+    <div class="ab-trial-glow ab-glow-one" aria-hidden="true"></div>
+    <div class="ab-trial-glow ab-glow-two" aria-hidden="true"></div>
+    <div class="ab-trial-content">
+      <div class="ab-trial-top">
+        <div class="ab-trial-story">
+          <p class="ab-trial-kicker ab-reveal">About Abbas Fireworks</p>
+          <h2 id="abTrialTitle" class="ab-reveal ab-delay-one">A legacy of <em>experience.</em></h2>
+          <p class="ab-trial-lead ab-reveal ab-delay-one">Established in 1990, <strong>Abbas Fireworks</strong> has a long-standing business presence in Faisalabad, Punjab, Pakistan. This company profile shares the organisation’s background, people and general business information.</p>
+          <div class="ab-trial-pillars ab-reveal ab-delay-two">
+            <article class="ab-trial-pillar"><span class="ab-trial-icon" aria-hidden="true">◇</span><h3>Established Experience</h3><p>A company history dating back to 1990.</p></article>
+            <article class="ab-trial-pillar"><span class="ab-trial-icon" aria-hidden="true">◎</span><h3>People &amp; Team</h3><p>A team of more than 50 members.</p></article>
+            <article class="ab-trial-pillar"><span class="ab-trial-icon" aria-hidden="true">⌖</span><h3>Local Presence</h3><p>Based in Faisalabad, Punjab, Pakistan.</p></article>
+          </div>
+        </div>
+        <div class="ab-trial-panel-wrap ab-reveal ab-delay-two">
+          <aside class="ab-trial-panel" aria-labelledby="abTrialProfileTitle">
+            <div class="ab-trial-panel-head"><h3 id="abTrialProfileTitle">Company Profile</h3><span>Overview</span></div>
+            <div class="ab-trial-row"><span class="ab-trial-icon" aria-hidden="true">▦</span><div><small>Established</small><strong>1990</strong></div></div>
+            <div class="ab-trial-row"><span class="ab-trial-icon" aria-hidden="true">◎</span><div><small>Team</small><strong>50+ Team Members</strong></div></div>
+            <div class="ab-trial-row"><span class="ab-trial-icon" aria-hidden="true">⌖</span><div><small>Location</small><strong>Faisalabad, Punjab, Pakistan</strong></div></div>
+            <div class="ab-trial-row"><span class="ab-trial-icon" aria-hidden="true">◇</span><div><small>Business Profile</small><strong>Established Organisation</strong></div></div>
+          </aside>
+        </div>
+      </div>
+      <div class="ab-trial-bottom ab-reveal">
+        <div><h3>Rooted in <em>Faisalabad.</em></h3><p>A longstanding local presence and a team built over time.</p></div>
+        <div class="ab-trial-tags"><span>Established 1990</span><span>50+ Team Members</span><span>Punjab, Pakistan</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="gallery-section" id="gallery"><div class="gallery-heading reveal"><div class="eyebrow">THE ABBAS FIREWORKS COMPANY</div><h2>A Closer Look at <em>Our Journey.</em></h2><p class="gallery-intro">A visual overview of the company, its history and selected moments connected with its journey.</p></div><div class="rainbow-viewport" aria-label="Continuously scrolling rainbow-shaped image gallery"><div class="rainbow-track"><div class="rainbow-set">
 <div class="gallery-frame"><div class="gallery-inner"><div class="uiv-stack" aria-label="Layered gallery card"><div class="uiv-sheet"></div><div class="uiv-sheet"></div><div class="uiv-sheet"></div><div class="uiv-sheet"></div><div class="uiv-art"><img src="images/934671420_1868410287636924_2583552786504810535_n.webp" alt="" loading="eager" decoding="async" fetchpriority="low"></div></div></div></div><div class="gallery-frame"><div class="gallery-inner"><div class="uiv-stack" aria-label="Layered gallery card"><div class="uiv-sheet"></div><div class="uiv-sheet"></div><div class="uiv-sheet"></div><div class="uiv-sheet"></div><div class="uiv-art"><img src="https://images.weserv.nl/?url=raw.githubusercontent.com%2Fwwwab229-cpu%2Fabbas-fireworks%2Fmain%2Fimages%2FAbbasFireworks_Products_InUse_AmazingShow_1200x800.png&output=webp&q=79&w=1200" alt="" loading="eager" decoding="async" fetchpriority="low"></div></div></div></div><div class="gallery-frame"><div class="gallery-inner"><div class="uiv-stack" aria-label="Layered gallery card"><div class="uiv-sheet"></div><div class="uiv-sheet"></div><div class="uiv-sheet"></div><div class="uiv-sheet"></div><div class="uiv-art"><img src="https://images.weserv.nl/?url=raw.githubusercontent.com%2Fwwwab229-cpu%2Fabbas-fireworks%2Fmain%2Fimages%2FCelebration_Diwali_GrandFireworks_1200x800.png&output=webp&q=79&w=1200" alt="" loading="eager" decoding="async" fetchpriority="low"></div></div></div></div><div class="gallery-frame"><div class="gallery-inner"><div class="uiv-stack" aria-label="Layered gallery card"><div class="uiv-sheet"></div><div class="uiv-sheet"></div><div class="uiv-sheet"></div><div class="uiv-sheet"></div><div class="uiv-art"><img src="https://images.weserv.nl/?url=raw.githubusercontent.com%2Fwwwab229-cpu%2Fabbas-fireworks%2Fmain%2Fimages%2FLandmark_FaisalMasjid_1200x800.png&output=webp&q=79&w=1200" alt="" loading="eager" decoding="async" fetchpriority="low"></div></div></div></div><div class="gallery-frame"><div class="gallery-inner"><div class="uiv-stack" aria-label="Layered gallery card"><div class="uiv-sheet"></div><div class="uiv-sheet"></div><div class="uiv-sheet"></div><div class="uiv-sheet"></div><div class="uiv-art"><img src="https://images.weserv.nl/?url=raw.githubusercontent.com%2Fwwwab229-cpu%2Fabbas-fireworks%2Fmain%2Fimages%2FLandmark_Mazar-e-Quaid_1200x800.png&output=webp&q=79&w=1200" alt="" loading="eager" decoding="async" fetchpriority="low"></div></div></div></div><div class="gallery-frame"><div class="gallery-inner"><div class="uiv-stack" aria-label="Layered gallery card"><div class="uiv-sheet"></div><div class="uiv-sheet"></div><div class="uiv-sheet"></div><div class="uiv-sheet"></div><div class="uiv-art"><img src="https://images.weserv.nl/?url=raw.githubusercontent.com%2Fwwwab229-cpu%2Fabbas-fireworks%2Fmain%2Fimages%2FLandmark_Minar-e-Pakistan_1200x800.png&output=webp&q=79&w=1200" alt="" loading="eager" decoding="async" fetchpriority="low"></div></div></div></div><div class="gallery-frame"><div class="gallery-inner"><div class="uiv-stack" aria-label="Layered gallery card"><div class="uiv-sheet"></div><div class="uiv-sheet"></div><div class="uiv-sheet"></div><div class="uiv-sheet"></div><div class="uiv-art"><img src="https://images.weserv.nl/?url=raw.githubusercontent.com%2Fwwwab229-cpu%2Fabbas-fireworks%2Fmain%2Fimages%2FMoment_DulhaDulhan_1200x800.png&output=webp&q=79&w=1200" alt="" loading="eager" decoding="async" fetchpriority="low"></div></div></div></div><div class="gallery-frame"><div class="gallery-inner"><div class="uiv-stack" aria-label="Layered gallery card"><div class="uiv-sheet"></div><div class="uiv-sheet"></div><div class="uiv-sheet"></div><div class="uiv-sheet"></div><div class="uiv-art"><img src="https://images.weserv.nl/?url=raw.githubusercontent.com%2Fwwwab229-cpu%2Fabbas-fireworks%2Fmain%2Fimages%2FRomanCandle_03_8Shot_1200x800.png&output=webp&q=79&w=1200" alt="" loading="eager" decoding="async" fetchpriority="low"></div></div></div></div><div class="gallery-frame"><div class="gallery-inner"><div class="uiv-stack" aria-label="Layered gallery card"><div class="uiv-sheet"></div><div class="uiv-sheet"></div><div class="uiv-sheet"></div><div class="uiv-sheet"></div><div class="uiv-art"><img src="https://images.weserv.nl/?url=raw.githubusercontent.com%2Fwwwab229-cpu%2Fabbas-fireworks%2Fmain%2Fimages%2FType2_02_Chrysanthemum_1200x800.png&output=webp&q=79&w=1200" alt="" loading="eager" decoding="async" fetchpriority="low"></div></div></div></div><div class="gallery-frame"><div class="gallery-inner"><div class="uiv-stack" aria-label="Layered gallery card"><div class="uiv-sheet"></div><div class="uiv-sheet"></div><div class="uiv-sheet"></div><div class="uiv-sheet"></div><div class="uiv-art"><img src="https://images.weserv.nl/?url=raw.githubusercontent.com%2Fwwwab229-cpu%2Fabbas-fireworks%2Fmain%2Fimages%2FType_01_Fountain_1200x800.png&output=webp&q=79&w=1200" alt="" loading="eager" decoding="async" fetchpriority="low"></div></div></div></div>
 </div><div class="rainbow-set" aria-hidden="true">
@@ -578,5 +653,9 @@ if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce
 })();
 </script>
 
+
+<script>
+(()=>{const root=document.querySelector(".ab-trial");if(!root)return;const items=root.querySelectorAll(".ab-reveal");if(!("IntersectionObserver"in window)||window.matchMedia("(prefers-reduced-motion: reduce)").matches){items.forEach(el=>el.classList.add("ab-in"));return;}const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("ab-in");observer.unobserve(entry.target);}}),{threshold:.14});items.forEach(el=>observer.observe(el));})();
+</script>
 </body>
 </html>
