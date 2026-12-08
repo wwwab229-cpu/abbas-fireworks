@@ -508,28 +508,30 @@ html{scroll-padding-top:100px}[id]{scroll-margin-top:100px}
 @media(max-width:760px){.products-gallery-root{padding:16px 10px}.products-gallery-root .shop{border-radius:22px;padding:26px 14px 18px}.products-gallery-root .head{margin-bottom:20px}.products-gallery-root .head h2{font-size:clamp(30px,8vw,40px)}.products-gallery-root .head p{font-size:13px;line-height:1.5}.products-gallery-root .scene{height:360px}.products-gallery-root .pin{height:430px}.products-gallery-root .slide{width:210px;height:320px}.products-gallery-root .arrow{width:40px;height:40px}.products-gallery-root .hint-scroll{bottom:4px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){.products-gallery-root *, .products-gallery-root *:before,.products-gallery-root *:after{animation:none!important;transition:none!important}.products-gallery-root .rise{opacity:1;transform:none}.products-gallery-root .pin{position:relative;height:480px;min-height:0}.products-gallery-root .hint-scroll{display:none}}
 
-/* Professional compact layout overrides */
-.products-gallery-root{padding:14px 12px}
-.products-gallery-root .shop{padding:26px clamp(14px,3vw,34px) 18px;border-radius:26px}
-.products-gallery-root .head{margin-bottom:16px}
+/* Professional compact layout and interaction refinements */
+.products-gallery-root{padding:12px 12px 8px}
+.products-gallery-root .shop{padding:24px clamp(14px,3vw,34px) 14px;border-radius:26px}
+.products-gallery-root .head{margin-bottom:14px}
 .products-gallery-root .head h2{font-size:clamp(30px,4.2vw,46px)}
 .products-gallery-root .head p{font-size:14px;line-height:1.45}
-.products-gallery-root .toolbar{margin-bottom:10px}
-.products-gallery-root .pin{height:380px}
-.products-gallery-root .scene{height:330px}
-.products-gallery-root .slide{width:230px;height:310px}
-.products-gallery-root .arrow{width:44px;height:44px}
-.products-gallery-root .hint-scroll{bottom:8px}
-.products-gallery-root .tray{margin-top:14px}
+.products-gallery-root .toolbar{margin-bottom:9px}
+.products-gallery-root .pin-wrap{height:auto!important;margin:0}
+.products-gallery-root .pin{height:340px;min-height:0;overflow:hidden;touch-action:pan-y pinch-zoom}
+.products-gallery-root .scene{height:300px}
+.products-gallery-root .slide{width:220px;height:300px;transition:transform .52s cubic-bezier(.2,.75,.25,1),opacity .42s ease,filter .42s ease}
+.products-gallery-root .card{transition:border-color .3s,box-shadow .35s,transform .35s}
+.products-gallery-root .hint-scroll{bottom:5px}
+.products-gallery-root .tray{margin-top:12px}
+.products-gallery-root .rise{transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
 @media(max-width:760px){
- .products-gallery-root{padding:10px 8px}
- .products-gallery-root .shop{padding:22px 12px 14px;border-radius:20px}
- .products-gallery-root .head{margin-bottom:14px}
- .products-gallery-root .head h2{font-size:clamp(28px,7.5vw,36px)}
- .products-gallery-root .head p{font-size:12px;line-height:1.45}
+ .products-gallery-root{padding:8px 8px 4px}
+ .products-gallery-root .shop{padding:20px 12px 10px;border-radius:20px}
+ .products-gallery-root .head{margin-bottom:12px}
+ .products-gallery-root .head h2{font-size:clamp(27px,7.5vw,36px)}
+ .products-gallery-root .head p{font-size:12px;line-height:1.4}
  .products-gallery-root .counter{font-size:22px}
- .products-gallery-root .pin{height:330px}
- .products-gallery-root .scene{height:290px}
+ .products-gallery-root .pin{height:286px}
+ .products-gallery-root .scene{height:260px}
  .products-gallery-root .slide{width:190px;height:270px}
  .products-gallery-root .visual .num{font-size:100px}
  .products-gallery-root .info{padding:10px 12px 12px}
@@ -538,15 +540,19 @@ html{scroll-padding-top:100px}[id]{scroll-margin-top:100px}
  .products-gallery-root .btn{padding:8px 9px;font-size:12px}
  .products-gallery-root .arrow{width:36px;height:36px}
  .products-gallery-root .arrow svg{width:18px;height:18px}
- .products-gallery-root .hint-scroll{bottom:2px;font-size:9px}
+ .products-gallery-root .hint-scroll{bottom:0;font-size:9px}
  .products-gallery-root .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .products-gallery-root .gcard{height:270px}
+ .products-gallery-root .tray{margin-top:8px}
 }
 @media(max-width:380px){
- .products-gallery-root .slide{width:170px;height:250px}
- .products-gallery-root .pin{height:310px}
- .products-gallery-root .scene{height:270px}
+ .products-gallery-root .pin{height:270px}
+ .products-gallery-root .scene{height:246px}
+ .products-gallery-root .slide{width:174px;height:250px}
  .products-gallery-root .arrow{width:32px;height:32px}
+}
+@media(prefers-reduced-motion:reduce){
+ .products-gallery-root .slide,.products-gallery-root .card,.products-gallery-root .rise{transition:none!important}
 }
 </style>
 <div class="products-gallery-root">
@@ -578,7 +584,7 @@ var root=document.querySelector(".products-gallery-root");if(!root)return;
 var PHONE="923000510229",BRAND="Abbas Fireworks",N=PRODUCTS.length,reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var $=function(id){return root.querySelector("#products-"+id)};
 var el={pinWrap:$("pinWrap"),pin:$("pin"),scene:$("scene"),cur:$("cur"),total:$("total"),bar:$("bar"),grid:$("grid"),tray:$("tray"),trayCount:$("trayCount"),trayList:$("trayList"),trayToggle:$("trayToggle"),trayOrder:$("trayOrder"),drawerBack:$("drawerBack"),drawer:$("drawer"),dClose:$("dClose"),dVisual:$("dVisual"),dBody:$("dBody"),prev:$("prev"),next:$("next")};
-var state={view:"showcase",cart:{},cur:0,dragging:false,startX:0,startY:0,startCur:0};
+var state={view:"showcase",cart:{},cur:0,dragging:false,dragMoved:false,startX:0,startY:0,startCur:0,suppressClickUntil:0};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function wa(text){return"https://wa.me/"+PHONE+"?text="+encodeURIComponent(text)}
 function message(p){return"Assalam o Alaikum "+BRAND+"! Mujhe ye product order karna hai:\n\n- "+p.name+"\n\nBarah-e-karam availability aur total bata dein."}
@@ -595,12 +601,14 @@ function renderTray(){var ids=Object.keys(state.cart),count=ids.reduce(function(
 function orderAll(){var lines=Object.keys(state.cart).map(function(id){var p=PRODUCTS.find(function(x){return x.id===id});return"- "+p.name+" x "+state.cart[id]});if(lines.length)window.open(wa("Assalam o Alaikum "+BRAND+"! Main ye products order karna chahta/chahti hoon:\n\n"+lines.join("\n")+"\n\nBarah-e-karam availability aur total bata dein."),"_blank","noopener")}
 function setView(v){state.view=v;root.querySelectorAll(".switch button").forEach(function(b){b.classList.toggle("on",b.dataset.view===v)});el.pinWrap.classList.toggle("hidden",v!=="showcase");el.grid.classList.toggle("hidden",v!=="grid");if(v==="grid")renderGrid()}
 function activate(target){var b=target.closest("[data-act]");if(!b||!root.contains(b))return;var p=PRODUCTS.find(function(x){return x.id===b.dataset.id});switch(b.dataset.act){case"details":if(p)openDetails(p);break;case"order":if(p)window.open(wa(message(p)),"_blank","noopener");break;case"add":if(p)add(p.id,1);break;case"plus":add(b.dataset.id,1);break;case"minus":add(b.dataset.id,-1);break;case"remove":delete state.cart[b.dataset.id];renderTray();break}}
-root.addEventListener("click",function(e){var view=e.target.closest("[data-view]");if(view){setView(view.dataset.view);return}var act=e.target.closest("[data-act]");if(act){activate(act);return}if(e.target===el.drawerBack)closeDetails();var slide=e.target.closest(".slide");if(slide){var ix=Number(slide.dataset.index);if(ix!==state.cur)go(ix);else openDetails(PRODUCTS[ix])}});
+root.addEventListener("click",function(e){if(Date.now()<state.suppressClickUntil){e.preventDefault();e.stopPropagation();return}var view=e.target.closest("[data-view]");if(view){setView(view.dataset.view);return}var act=e.target.closest("[data-act]");if(act){activate(act);return}if(e.target===el.drawerBack)closeDetails();var slide=e.target.closest(".slide");if(slide){var ix=Number(slide.dataset.index);if(ix!==state.cur)go(ix);else openDetails(PRODUCTS[ix])}});
 el.prev.addEventListener("click",function(){go(state.cur-1)});el.next.addEventListener("click",function(){go(state.cur+1)});el.dClose.addEventListener("click",closeDetails);el.trayToggle.addEventListener("click",function(){el.trayList.classList.toggle("open")});el.trayOrder.addEventListener("click",orderAll);
 el.pin.addEventListener("keydown",function(e){if(e.key==="ArrowLeft"){e.preventDefault();go(state.cur-1)}if(e.key==="ArrowRight"){e.preventDefault();go(state.cur+1)}if(e.key==="Enter")openDetails(PRODUCTS[state.cur])});
-el.pin.addEventListener("pointerdown",function(e){if(e.target.closest("button"))return;state.dragging=true;state.startX=e.clientX;state.startY=e.clientY;state.startCur=state.cur;el.pin.classList.add("dragging");el.pin.setPointerCapture(e.pointerId)});
-el.pin.addEventListener("pointerup",function(e){if(!state.dragging)return;var dx=e.clientX-state.startX;state.dragging=false;el.pin.classList.remove("dragging");if(Math.abs(dx)>35)go(state.startCur+(dx<0?1:-1))});
-el.pin.addEventListener("pointercancel",function(){state.dragging=false;el.pin.classList.remove("dragging")});
+el.pin.addEventListener("pointerdown",function(e){if(e.target.closest("button"))return;state.dragging=true;state.dragMoved=false;state.startX=e.clientX;state.startY=e.clientY;state.startCur=state.cur;el.pin.classList.add("dragging");if(el.pin.setPointerCapture)el.pin.setPointerCapture(e.pointerId)});
+el.pin.addEventListener("pointermove",function(e){if(!state.dragging)return;var dx=e.clientX-state.startX,dy=e.clientY-state.startY;if(Math.abs(dx)>9&&Math.abs(dx)>Math.abs(dy)*1.15)state.dragMoved=true});
+function finishSwipe(e){if(!state.dragging)return;var dx=e.clientX-state.startX,dy=e.clientY-state.startY;state.dragging=false;el.pin.classList.remove("dragging");if(Math.abs(dx)>38&&Math.abs(dx)>Math.abs(dy)*1.15){state.suppressClickUntil=Date.now()+420;go(state.startCur+(dx<0?1:-1))}else if(state.dragMoved){state.suppressClickUntil=Date.now()+180}}
+el.pin.addEventListener("pointerup",finishSwipe);
+el.pin.addEventListener("pointercancel",function(){state.dragging=false;state.dragMoved=false;el.pin.classList.remove("dragging")});
 var wheelLock=false;el.pin.addEventListener("wheel",function(e){if(state.view!=="showcase"||Math.abs(e.deltaY)<12||wheelLock)return;wheelLock=true;go(state.cur+(e.deltaY>0?1:-1));setTimeout(function(){wheelLock=false},reduce?0:320)},{passive:true});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDetails()});
 el.total.textContent=N;renderSlides();renderTray();if("IntersectionObserver"in window){var io=new IntersectionObserver(function(entries){entries.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12});root.querySelectorAll(".rise").forEach(function(x){io.observe(x)})}else root.querySelectorAll(".rise").forEach(function(x){x.classList.add("in")});
