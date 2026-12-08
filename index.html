@@ -291,7 +291,32 @@ a:focus-visible,button:focus-visible{outline:2px solid #e2c77e;outline-offset:4p
   .about-facts .about-fact,.principles .principle{opacity:1!important;transform:none!important;transition:none!important}
   .uiv-art img{transition:none!important}
 }
-\n</style>
+\n
+/* General business enquiry modal */
+.enquiry-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(12,15,20,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.enquiry-modal.is-open{display:flex}
+.enquiry-dialog{position:relative;width:min(620px,100%);max-height:min(90vh,850px);overflow:auto;padding:clamp(24px,4vw,38px);border:1px solid #ffffff30;border-radius:14px;background:linear-gradient(145deg,#41464e,#2d3137);color:#f5f3f1;box-shadow:0 24px 80px #0008}
+.enquiry-close{position:absolute;top:14px;right:15px;width:38px;height:38px;border:1px solid #ffffff38;border-radius:50%;background:#ffffff0b;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.enquiry-heading{padding-right:42px;margin-bottom:22px}
+.enquiry-heading .eyebrow{color:#e2c77e}
+.enquiry-heading h2{font:500 clamp(30px,5vw,42px)/1.08 var(--serif);margin:12px 0 8px;letter-spacing:-.035em}
+.enquiry-heading p{margin:0;color:#c5c7ca;font-size:12px}
+.enquiry-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.enquiry-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.enquiry-field.full{grid-column:1/-1}
+.enquiry-field label{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#d8d9dc}
+.enquiry-field input,.enquiry-field select,.enquiry-field textarea{width:100%;min-height:44px;padding:11px 12px;border:1px solid #ffffff35;border-radius:5px;background:#252930;color:#f5f3f1;font:13px var(--sans);outline:none}
+.enquiry-field textarea{min-height:105px;resize:vertical}
+.enquiry-field input:focus,.enquiry-field select:focus,.enquiry-field textarea:focus{border-color:#e2c77e;box-shadow:0 0 0 2px #e2c77e25}
+.enquiry-field input::placeholder,.enquiry-field textarea::placeholder{color:#92969d}
+.enquiry-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-top:5px}
+.enquiry-submit,.enquiry-chat{min-height:44px;padding:12px 17px;border:1px solid #e2c77e;border-radius:3px;background:#e2c77e;color:#252930;font:700 10px var(--display);letter-spacing:.1em;cursor:pointer}
+.enquiry-chat{background:transparent;color:#f5f3f1;border-color:#ffffff55}
+.enquiry-submit:hover{background:#f0d99d}.enquiry-chat:hover{background:#ffffff12}
+.enquiry-note{grid-column:1/-1;margin:0;color:#bfc1c5;font-size:10px;line-height:1.6}
+@media(max-width:520px){.enquiry-form{grid-template-columns:1fr}.enquiry-field.full,.enquiry-actions,.enquiry-note{grid-column:1}.enquiry-actions>*{width:100%}.enquiry-dialog{padding:25px 18px}}
+
+</style>
 <style>
 html{scroll-padding-top:100px}[id]{scroll-margin-top:100px}
 .intro-strip{padding:25px var(--pad) 32px;background:linear-gradient(110deg,#30343a,#3b4048);border-bottom:1px solid #ffffff12}.intro-strip-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}.intro-strip h1{font:500 clamp(30px,4vw,48px)/1.1 var(--serif);letter-spacing:-.045em;margin:9px 0 6px}.intro-strip h1 em{font-style:italic;color:#e2c77e}.intro-strip p{margin:0;color:#c5c7ca;font-size:12px}.intro-actions{display:flex;align-items:center;gap:17px;flex-wrap:wrap}.intro-actions .button{white-space:nowrap}.intro-secondary{font-size:9px;letter-spacing:.12em;color:#d0d1d4;font-weight:700}.about-legacy strong{font-size:clamp(23px,3vw,34px);letter-spacing:0}
@@ -333,8 +358,30 @@ html{scroll-padding-top:100px}[id]{scroll-margin-top:100px}
 <details><summary>What licence information is displayed?</summary><p>The public company profile displays License #67/90. This is a company-provided detail and does not independently verify current licence status.</p></details>
 <details><summary>How many team members are listed?</summary><p>The company profile lists a team of 50+ members.</p></details>
 </div></div></section>
-<section class="contact-section" id="contact"><div class="shell contact-layout"><div class="contact-copy"><div class="eyebrow">CONNECT WITH ABBAS FIREWORKS</div><h2>Company information.<br><em>Business conversations.</em></h2><p>For general company information, corporate correspondence and partnership enquiries, contact the team directly.</p><div class="contact-detail"><span class="contact-detail-label">LOCATION</span><strong>Faisalabad, Punjab, Pakistan</strong></div><div class="contact-detail"><span class="contact-detail-label">PHONE</span><a href="tel:+923000510229">+92 300 0510229</a></div><a class="contact-link" href="https://wa.me/923000510229?text=Assalam%20o%20Alaikum%2C%20I%27d%20like%20general%20company%20information%20about%20Abbas%20Fireworks." target="_blank" rel="noopener noreferrer"><svg class="whatsapp-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.04 0C5.5 0 .17 5.33.17 11.87c0 2.09.55 4.13 1.59 5.93L0 24l6.35-1.66a11.85 11.85 0 0 0 5.69 1.45h.01c6.54 0 11.87-5.33 11.87-11.87 0-3.17-1.23-6.15-3.4-8.44z"/></svg>GENERAL BUSINESS ENQUIRY <span aria-hidden="true">↗</span></a></div><div class="contact-side"><div class="contact-side-label">A COMPANY WITH A LONG-STANDING PRESENCE</div><strong>Since 1990</strong><p>Based in Faisalabad and serving business relationships across Pakistan.</p><div class="contact-side-rule"></div><span>ABBAS FIREWORKS · FAISALABAD · PAKISTAN</span></div></div></section>
-</main><div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Gallery image preview" aria-hidden="true"><button class="lightbox-close" type="button" aria-label="Close image preview">×</button><img class="lightbox-image" alt="Expanded Abbas Fireworks gallery photograph"></div>
+<section class="contact-section" id="contact"><div class="shell contact-layout"><div class="contact-copy"><div class="eyebrow">CONNECT WITH ABBAS FIREWORKS</div><h2>Company information.<br><em>Business conversations.</em></h2><p>For general company information, corporate correspondence and partnership enquiries, contact the team directly.</p><div class="contact-detail"><span class="contact-detail-label">LOCATION</span><strong>Faisalabad, Punjab, Pakistan</strong></div><div class="contact-detail"><span class="contact-detail-label">PHONE</span><a href="tel:+923000510229">+92 300 0510229</a></div><button class="contact-link" id="openEnquiryModal" type="button" aria-haspopup="dialog" aria-controls="enquiryModal">GENERAL BUSINESS ENQUIRY <span aria-hidden="true">↗</span></button></div><div class="contact-side"><div class="contact-side-label">A COMPANY WITH A LONG-STANDING PRESENCE</div><strong>Since 1990</strong><p>Based in Faisalabad and serving business relationships across Pakistan.</p><div class="contact-side-rule"></div><span>ABBAS FIREWORKS · FAISALABAD · PAKISTAN</span></div></div></section>
+</main>
+
+<div class="enquiry-modal" id="enquiryModal" aria-hidden="true">
+  <section class="enquiry-dialog" role="dialog" aria-modal="true" aria-labelledby="enquiryTitle" aria-describedby="enquiryDescription">
+    <button class="enquiry-close" id="closeEnquiryModal" type="button" aria-label="Close enquiry form">×</button>
+    <div class="enquiry-heading">
+      <div class="eyebrow">ABBAS FIREWORKS · BUSINESS CONTACT</div>
+      <h2 id="enquiryTitle">Let’s start a conversation.</h2>
+      <p id="enquiryDescription">Share your details and the purpose of your enquiry. Your message will be prepared in WhatsApp for you to review and send.</p>
+    </div>
+    <form class="enquiry-form" id="businessEnquiryForm">
+      <div class="enquiry-field"><label for="enquiryName">Full Name *</label><input id="enquiryName" name="name" type="text" autocomplete="name" placeholder="Your full name" required maxlength="100"></div>
+      <div class="enquiry-field"><label for="enquiryCompany">Company</label><input id="enquiryCompany" name="company" type="text" autocomplete="organization" placeholder="Company name" maxlength="120"></div>
+      <div class="enquiry-field"><label for="enquiryEmail">Email *</label><input id="enquiryEmail" name="email" type="email" autocomplete="email" placeholder="name@company.com" required maxlength="160"></div>
+      <div class="enquiry-field"><label for="enquiryPhone">Phone</label><input id="enquiryPhone" name="phone" type="tel" autocomplete="tel" placeholder="Your contact number" maxlength="30"></div>
+      <div class="enquiry-field full"><label for="enquiryType">Enquiry Type *</label><select id="enquiryType" name="type" required><option value="">Select an enquiry type</option><option>General Enquiry</option><option>Partnership</option><option>Service Inquiry</option><option>Other</option></select></div>
+      <div class="enquiry-field full"><label for="enquiryMessage">Message *</label><textarea id="enquiryMessage" name="message" placeholder="How can the Abbas Fireworks team assist you?" required maxlength="1500"></textarea></div>
+      <div class="enquiry-actions"><button class="enquiry-submit" type="submit">SUBMIT ENQUIRY VIA WHATSAPP ↗</button><button class="enquiry-chat" id="directEnquiryChat" type="button">CHAT ON WHATSAPP</button></div>
+      <p class="enquiry-note">No message is sent automatically. WhatsApp will open with your enquiry details; review and press Send there to complete it.</p>
+    </form>
+  </section>
+</div>
+<div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Gallery image preview" aria-hidden="true"><button class="lightbox-close" type="button" aria-label="Close image preview">×</button><img class="lightbox-image" alt="Expanded Abbas Fireworks gallery photograph"></div>
 <footer class="footer"><div class="shell">
   <div class="footer-main">
     <div class="footer-brand">
@@ -365,5 +412,42 @@ if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce
 (()=>{const overlay=document.getElementById('galleryLightbox');if(!overlay)return;const preview=overlay.querySelector('.lightbox-image'),closeButton=overlay.querySelector('.lightbox-close');let previousFocus=null;function close(){overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');preview.removeAttribute('src');document.body.style.overflow='';if(previousFocus)previousFocus.focus();}function open(img){previousFocus=img;preview.src=img.currentSrc||img.src;overlay.classList.add('is-open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';closeButton.focus();}document.querySelectorAll('.rainbow-set:not([aria-hidden="true"]) .gallery-frame .uiv-art img').forEach(img=>{img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','Open larger gallery image');img.addEventListener('click',()=>open(img));img.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();open(img);}});});closeButton.addEventListener('click',close);overlay.addEventListener('click',event=>{if(event.target===overlay)close();});window.addEventListener('keydown',event=>{if(event.key==='Escape'&&overlay.classList.contains('is-open'))close();});})();
 </script>
 <script src="contact-widget.js" data-phone="923000510229" data-wa-message="Assalam o Alaikum! I’m contacting Abbas Fireworks. Could you please assist me with my inquiry?" data-sms-message="Assalam o Alaikum!" data-position="right" data-bottom="24px" data-offset="24px"></script>
+
+<script>
+(()=> {
+ const modal=document.getElementById('enquiryModal');
+ const openBtn=document.getElementById('openEnquiryModal');
+ const closeBtn=document.getElementById('closeEnquiryModal');
+ const form=document.getElementById('businessEnquiryForm');
+ const phone='923000510229';
+ if(!modal||!openBtn||!closeBtn||!form)return;
+ let previousFocus=null;
+ const open=()=>{previousFocus=document.activeElement;modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('enquiryName').focus();};
+ const close=()=>{modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';if(previousFocus)previousFocus.focus();};
+ const chat=(message='Assalam o Alaikum! I would like to contact Abbas Fireworks regarding a general business enquiry.')=>window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
+ openBtn.addEventListener('click',open);
+ closeBtn.addEventListener('click',close);
+ modal.addEventListener('click',event=>{if(event.target===modal)close();});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&modal.classList.contains('is-open'))close();});
+ document.getElementById('directEnquiryChat').addEventListener('click',()=>chat());
+ form.addEventListener('submit',event=>{
+   event.preventDefault();
+   if(!form.reportValidity())return;
+   const data=new FormData(form);
+   const message=[
+    'Assalam o Alaikum, I would like to make a business enquiry with Abbas Fireworks.',
+    '',
+    'Full Name: '+data.get('name'),
+    'Company: '+(data.get('company')||'Not provided'),
+    'Email: '+data.get('email'),
+    'Phone: '+(data.get('phone')||'Not provided'),
+    'Enquiry Type: '+data.get('type'),
+    'Message: '+data.get('message')
+   ].join('\n');
+   chat(message);
+ });
+})();
+</script>
+
 </body>
 </html>
