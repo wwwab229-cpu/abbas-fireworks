@@ -554,6 +554,16 @@ html{scroll-padding-top:100px}[id]{scroll-margin-top:100px}
  .products-gallery-root .slide{width:174px;height:250px}
  .products-gallery-root .arrow{width:32px;height:32px}
 }
+/* Keep the showcase compact even when the device requests reduced motion. */
+@media(prefers-reduced-motion:reduce){
+ .products-gallery-root .pin{height:340px!important}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){
+ .products-gallery-root .pin{height:286px!important}
+}
+@media(max-width:380px) and (prefers-reduced-motion:reduce){
+ .products-gallery-root .pin{height:270px!important}
+}
 @media(prefers-reduced-motion:reduce){
  .products-gallery-root .slide,.products-gallery-root .card,.products-gallery-root .rise{transition:none!important}
 }
