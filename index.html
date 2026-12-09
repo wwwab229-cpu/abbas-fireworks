@@ -830,8 +830,8 @@ if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce
     var phoneOk = phone.replace(/\D/g, "").length >= 10;
     setError("phone", phoneOk ? "" : "Please enter a valid phone number");
     if (!phoneOk) ok = false;
-    setError("message", message.length < 10 ? "Please write at least 10 characters" : "");
-    if (message.length < 10) ok = false;
+    setError("message", message.length === 0 ? "Please enter your message" : "");
+    if (message.length === 0) ok = false;
     return ok;
   }
   ["name", "email", "phone", "message"].forEach(function (id) {
