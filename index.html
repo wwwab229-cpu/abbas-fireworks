@@ -169,6 +169,9 @@
 }
 
 
+/* Tighten the inner photo-to-frame outline gap without resizing gallery frames. */
+.gallery-frame .uiv-stack{inset:0 3% 3%}
+@media(max-width:640px){.gallery-frame .uiv-stack{inset:0 3% 4%}}
 /* Gallery refinement: larger photos and uninterrupted desktop carousel. */
 .gallery-frame{
   width:clamp(190px,17vw,260px)!important;
