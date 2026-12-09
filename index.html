@@ -554,6 +554,23 @@ html{scroll-padding-top:100px}[id]{scroll-margin-top:100px}
  .products-gallery-root .slide{width:174px;height:250px}
  .products-gallery-root .arrow{width:32px;height:32px}
 }
+/* Remove the unused bottom footprint beneath the product showcase. */
+.products-gallery-root .pin-wrap{height:auto!important;min-height:0!important;padding:0!important;margin:0!important}
+.products-gallery-root .pin{height:300px!important;min-height:0!important;margin:0!important;padding:0!important}
+.products-gallery-root .scene{height:300px!important}
+.products-gallery-root .hint-scroll{display:none!important}
+.products-gallery-root .tray:not(.show){display:none!important}
+.products-gallery-root .tray.show{display:flex!important}
+.products-gallery-root .shop{padding-bottom:10px}
+@media(max-width:760px){
+ .products-gallery-root .pin{height:270px!important}
+ .products-gallery-root .scene{height:270px!important}
+ .products-gallery-root .shop{padding-bottom:8px}
+}
+@media(max-width:380px){
+ .products-gallery-root .pin{height:250px!important}
+ .products-gallery-root .scene{height:250px!important}
+}
 /* Keep the showcase compact even when the device requests reduced motion. */
 @media(prefers-reduced-motion:reduce){
  .products-gallery-root .pin{height:340px!important}
