@@ -736,7 +736,7 @@ el.total.textContent=N;renderSlides();renderTray();if("IntersectionObserver"in w
     <div class="success" id="success">
       <div class="check">✓</div>
       <h3>Thank you!</h3>
-      <p>Your enquiry has been prepared in WhatsApp. Please review it and press Send to complete your enquiry.</p>
+      <p>Your enquiry has been submitted successfully. We will get back to you soon.</p>
       <button type="button" id="doneBtn">Close</button>
     </div>
   </div>
@@ -849,18 +849,34 @@ if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce
   function openWhatsApp(message) {
     window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
   }
-  form.addEventListener("submit", function (e) {
+  form.addEventListener("submit", async function (e) {
     e.preventDefault();
     if (!validate()) return;
     submitBtn.disabled = true;
-    submitBtn.textContent = "Opening WhatsApp...";
-    openWhatsApp(buildMessage());
-    window.setTimeout(function () {
+    submitBtn.textContent = "Sending...";
+    var payload = new FormData(form);
+    payload.append("_subject", "New General Enquiry — " + BRAND);
+    try {
+      var response = await fetch("https://formspree.io/f/mpprqzoe", {
+        method: "POST",
+        body: payload,
+        headers: { "Accept": "application/json" }
+      });
+      var result = await response.json().catch(function () { return {}; });
+      if (!response.ok) {
+        var reason = result.errors && result.errors.length
+          ? result.errors.map(function (item) { return item.message; }).join(" ")
+          : "Please try again in a moment.";
+        throw new Error(reason);
+      }
       form.hidden = true;
       success.classList.add("show");
+    } catch (error) {
+      window.alert("Your enquiry could not be sent. " + (error.message || "Please try again, or use WhatsApp."));
+    } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = "Submit Enquiry";
-    }, 500);
+    }
   });
   waBtn.addEventListener("click", function () {
     var msg = validate() ? buildMessage() : "Hello " + BRAND + ", I would like to make an enquiry.";
