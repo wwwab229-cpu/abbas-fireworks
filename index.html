@@ -618,20 +618,18 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible,summary:focus
 <div class="drawer-back" id="products-drawerBack"></div><aside class="drawer" id="products-drawer" role="dialog" aria-modal="true" aria-labelledby="products-dTitle"><button class="x" id="products-dClose" type="button" aria-label="Close">&times;</button><div class="visual" id="products-dVisual"></div><div class="body" id="products-dBody"></div></aside>
 </div>
 <script>
-(function(){
-var PRODUCTS=[
-{id:"p1",name:"Product 1",image:"",price:"",tint:"#e8c27a",desc:"Short description of this product. Replace with your own details."},
-{id:"p2",name:"Product 2",image:"",price:"",tint:"#ff7a45",desc:"Short description of this product. Replace with your own details."},
-{id:"p3",name:"Product 3",image:"",price:"",tint:"#f472b6",desc:"Short description of this product. Replace with your own details."},
-{id:"p4",name:"Product 4",image:"",price:"",tint:"#7dd3fc",desc:"Short description of this product. Replace with your own details."},
-{id:"p5",name:"Product 5",image:"",price:"",tint:"#a7f3d0",desc:"Short description of this product. Replace with your own details."},
-{id:"p6",name:"Product 6",image:"",price:"",tint:"#fde68a",desc:"Short description of this product. Replace with your own details."},
-{id:"p7",name:"Product 7",image:"",price:"",tint:"#c4b5fd",desc:"Short description of this product. Replace with your own details."},
-{id:"p8",name:"Product 8",image:"",price:"",tint:"#fca5a5",desc:"Short description of this product. Replace with your own details."},
-{id:"p9",name:"Product 9",image:"",price:"",tint:"#93c5fd",desc:"Short description of this product. Replace with your own details."},
-{id:"p10",name:"Product 10",image:"",price:"",tint:"#fdba74",desc:"Short description of this product. Replace with your own details."}
-];
+(async function(){
+var PRODUCTS=[];
+try{
+ var response=await fetch("images/products-gallery/manifest.json",{cache:"no-store"});
+ if(response.ok){
+  var files=await response.json();
+  PRODUCTS=files.map(function(item,i){return{id:"p"+(i+1),name:item.name||("Decoration "+(i+1)),image:item.image,tint:["#e8c27a","#ff7a45","#f472b6","#7dd3fc","#a7f3d0","#fde68a","#c4b5fd","#fca5a5","#93c5fd","#fdba74"][i%10],desc:"Decorative event collection."}});
+ }
+}catch(error){console.warn("Products gallery manifest could not be loaded.",error)}
+
 var root=document.querySelector(".products-gallery-root");if(!root)return;
+if(!PRODUCTS.length){var shop=root.querySelector(".shop");if(shop)shop.innerHTML='<div class="head"><h2>Explore our <em>collection.</em></h2><p>Event decoration images will appear here after they are uploaded to the gallery folder and committed.</p></div>';return;}
 var PHONE="923000510229",BRAND="Abbas Fireworks",N=PRODUCTS.length,reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var $=function(id){return root.querySelector("#products-"+id)};
 var el={pinWrap:$("pinWrap"),pin:$("pin"),scene:$("scene"),cur:$("cur"),total:$("total"),bar:$("bar"),grid:$("grid"),tray:$("tray"),trayCount:$("trayCount"),trayList:$("trayList"),trayToggle:$("trayToggle"),trayOrder:$("trayOrder"),drawerBack:$("drawerBack"),drawer:$("drawer"),dClose:$("dClose"),dVisual:$("dVisual"),dBody:$("dBody"),prev:$("prev"),next:$("next")};
