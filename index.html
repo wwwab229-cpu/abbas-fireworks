@@ -467,7 +467,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #e2c77e;outline-offset:4p
 .af-social-follow__link:focus-visible,.af-social-follow__toggle:focus-visible{outline:2px solid #e2c77e;outline-offset:3px}
 .af-social-follow__link::after{content:attr(data-name);position:absolute;left:50%;bottom:calc(100% + 9px);transform:translate(-50%,4px);padding:5px 8px;border:1px solid #ffffff24;border-radius:5px;background:#1e2228;color:#f5f3f1;font:600 8px var(--display);letter-spacing:.08em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .af-social-follow__link:hover::after,.af-social-follow__link:focus-visible::after{opacity:1;transform:translate(-50%,0)}
-@media(max-width:900px){.af-social-follow{flex-wrap:wrap}.af-social-follow__links{max-width:240px;opacity:1;transform:none}}
+@media(max-width:900px){.af-social-follow{flex-wrap:wrap}.af-social-follow__links{max-width:0;opacity:0;transform:translateX(-7px)}.af-social-follow.is-open .af-social-follow__links{max-width:240px;opacity:1;transform:translateX(0)}}
 @media(max-width:640px){.af-social-follow{width:100%;gap:10px;justify-content:space-between}.af-social-follow__label{font-size:8px}.af-social-follow__toggle{min-height:38px;padding:0 12px}.af-social-follow__links{max-width:240px;opacity:1;transform:none;gap:6px}.af-social-follow__link{width:35px;height:35px;flex-basis:35px}.af-social-follow__link svg{width:16px;height:16px}}
 @media(prefers-reduced-motion:reduce){.af-social-follow__toggle,.af-social-follow__links,.af-social-follow__link{transition:none}}
 
