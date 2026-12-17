@@ -450,6 +450,28 @@ a:focus-visible,button:focus-visible{outline:2px solid #e2c77e;outline-offset:4p
  .products-gallery-root .slide{width:260px;height:350px}
 }
 
+
+/* Abbas Fireworks social follow control */
+.af-social-follow{display:flex;align-items:center;gap:13px;min-width:0}
+.af-social-follow__label{font:700 9px/1 var(--display);letter-spacing:.16em;color:#c7c8cc;text-transform:uppercase;white-space:nowrap}
+.af-social-follow__toggle{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:42px;padding:0 15px;border:1px solid #ffffff45;border-radius:999px;background:rgba(255,255,255,.07);color:#f5f3f1;font:600 10px var(--display);letter-spacing:.08em;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
+.af-social-follow__toggle:hover,.af-social-follow__toggle[aria-expanded="true"]{background:rgba(255,255,255,.15);border-color:#ffffff88;transform:translateY(-1px)}
+.af-social-follow__toggle svg{width:17px;height:17px;flex:none}
+.af-social-follow__links{display:flex;align-items:center;gap:8px;max-width:0;overflow:hidden;opacity:0;transform:translateX(-7px);transition:max-width .35s ease,opacity .25s ease,transform .35s ease}
+.af-social-follow.is-open .af-social-follow__links{max-width:240px;opacity:1;transform:translateX(0)}
+.af-social-follow__link{position:relative;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 38px;border:1px solid #ffffff35;border-radius:50%;background:#ffffff0a;color:#f5f3f1;transition:background .2s,border-color .2s,transform .2s}
+.af-social-follow__link svg{width:18px;height:18px;display:block}
+.af-social-follow__link:hover{background:#ffffff1c;border-color:#ffffff9c;transform:translateY(-3px)}
+.af-social-follow__link[aria-disabled="true"]{opacity:.72;cursor:default}
+.af-social-follow__link[aria-disabled="true"]:hover{transform:none}
+.af-social-follow__link:focus-visible,.af-social-follow__toggle:focus-visible{outline:2px solid #e2c77e;outline-offset:3px}
+.af-social-follow__link::after{content:attr(data-name);position:absolute;left:50%;bottom:calc(100% + 9px);transform:translate(-50%,4px);padding:5px 8px;border:1px solid #ffffff24;border-radius:5px;background:#1e2228;color:#f5f3f1;font:600 8px var(--display);letter-spacing:.08em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.af-social-follow__link:hover::after,.af-social-follow__link:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.af-social-follow{flex-wrap:wrap}.af-social-follow__links{max-width:0;opacity:0;transform:translateX(-7px)}.af-social-follow.is-open .af-social-follow__links{max-width:240px;opacity:1;transform:translateX(0)}}
+@media(max-width:640px){.af-social-follow{width:100%;gap:10px;justify-content:space-between}.af-social-follow__label{font-size:8px}.af-social-follow__toggle{min-height:38px;padding:0 12px}.af-social-follow__links{max-width:240px;opacity:1;transform:none;gap:6px}.af-social-follow__link{width:35px;height:35px;flex-basis:35px}.af-social-follow__link svg{width:16px;height:16px}}
+@media(prefers-reduced-motion:reduce){.af-social-follow__toggle,.af-social-follow__links,.af-social-follow__link{transition:none}}
+.af-social-follow{position:relative;flex-wrap:wrap}.af-social-follow__caption{flex-basis:100%;font:400 9px/1.4 var(--sans);color:#c7c8cc;min-height:13px}.af-social-follow__link{font:700 13px var(--display);text-decoration:none}
+
 </style>
 <style>
 html{scroll-padding-top:100px}[id]{scroll-margin-top:100px}
@@ -788,6 +810,18 @@ el.total.textContent=N;renderSlides();renderTray();if("IntersectionObserver"in w
         <a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#gallery">GALLERY</a><a href="#difference">OUR APPROACH</a><a href="#contact">CONTACT</a>
       </nav>
     </div>
+
+    <div class="af-social-follow" id="afSocialFollow">
+      <button class="af-social-follow__toggle" type="button" aria-expanded="false" aria-controls="afSocialLinks">
+        <span>Follow Us</span><span aria-hidden="true">▾</span>
+      </button>
+      <div class="af-social-follow__links" id="afSocialLinks" aria-label="Social profiles">
+        <a class="af-social-follow__link" href="https://threads.net/@ammdatasolutions" target="_blank" rel="noopener noreferrer" aria-label="Threads" title="Threads">@</a>
+        <a class="af-social-follow__link" href="https://pinterest.com/ammdatasolutions" target="_blank" rel="noopener noreferrer" aria-label="Pinterest" title="Pinterest">P</a>
+      </div>
+      <div class="af-social-follow__caption" aria-live="polite"><span id="amm-cap">Kisi platform par hover karein</span></div>
+    </div>
+
     <div class="footer-credit">
       <span class="footer-label">DEVELOPED &amp; MANAGED BY</span>
       <a class="footer-amm-link" href="https://amm-data-solutions-new.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="AMM Data Solutions website">
@@ -796,6 +830,11 @@ el.total.textContent=N;renderSlides();renderTray();if("IntersectionObserver"in w
       
     </div>
   </div>
+  
+<script>
+(()=>{const root=document.getElementById('afSocialFollow');if(!root)return;const toggle=root.querySelector('.af-social-follow__toggle');toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));root.classList.toggle('is-open',open);});document.addEventListener('click',event=>{if(!root.contains(event.target)){root.classList.remove('is-open');toggle.setAttribute('aria-expanded','false');}});document.addEventListener('keydown',event=>{if(event.key==='Escape'){root.classList.remove('is-open');toggle.setAttribute('aria-expanded','false');}});})();
+</script>
+
   <div class="footer-bottom"><span>© <span id="year"></span> ABBAS FIREWORKS. ALL RIGHTS RESERVED.</span><span>ESTABLISHED 1990</span></div>
 </div></footer>
 <script>
