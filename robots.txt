@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://abbas-fireworks-4pfy.vercel.app/sitemap.xml
+Sitemap: https://abbasfireworks.com/sitemap.xml
