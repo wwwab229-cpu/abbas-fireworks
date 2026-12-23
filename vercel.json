@@ -6,7 +6,7 @@
       "has": [
         {
           "type": "host",
-          "value": "abbas-fireworks-4pfy\.vercel\.app"
+          "value": "abbas-fireworks-4pfy\\.vercel\\.app"
         }
       ],
       "destination": "https://abbasfireworks.com/:path*",
