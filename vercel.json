@@ -1,4 +1,18 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "abbas-fireworks-4pfy\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://abbasfireworks.com/:path*",
+      "statusCode": 301
+    }
+  ],
   "headers": [
     {
       "source": "/images/(.*)",
