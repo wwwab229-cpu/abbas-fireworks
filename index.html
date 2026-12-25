@@ -538,7 +538,8 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible,summary:focus
 .amm-caption{height:30px;margin-top:10px;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:600;color:#c5c7ca;letter-spacing:.02em;text-align:center}
 .amm-caption span{opacity:0;transform:translateY(4px);transition:opacity .25s ease,transform .25s ease}
 .amm-caption span.show{opacity:1;transform:none;color:#e8c27a}
-.footer .amm-follow-wrap{margin:0;padding:0;justify-content:flex-start}
+.footer .amm-follow-wrap{margin:0;padding:0;justify-content:flex-start;position:relative;z-index:30}
+.footer .amm-follow-wrap .amm-follow{position:relative;z-index:31}
 @keyframes amm-in{from{opacity:0;transform:translateY(-6px) scale(.85)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.amm-follow *,.amm-follow{transition:none!important;animation:none!important}.amm-body-in{visibility:visible}}
 </style>
