@@ -996,13 +996,17 @@ if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce
 
 <script>
 (function(){
-  document.querySelectorAll('[data-amm-follow]').forEach(function(box){
+  var boxes=document.querySelectorAll('[data-amm-follow]');
+  boxes.forEach(function(box){
     var head=box.querySelector('.amm-head');
     var cap=box.querySelector('.amm-caption span');
     var idle='Hover over a platform to see its name';
-    head.addEventListener('click',function(){
-      var open=box.classList.toggle('open');
+    function setOpen(open){
+      box.classList.toggle('open',open);
       head.setAttribute('aria-expanded',String(open));
+    }
+    head.addEventListener('click',function(){
+      setOpen(!box.classList.contains('open'));
     });
     box.querySelectorAll('.amm-tile').forEach(function(tile){
       function show(){cap.textContent=tile.getAttribute('aria-label');cap.classList.add('show');}
@@ -1012,6 +1016,15 @@ if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce
       tile.addEventListener('mouseleave',hide);
       tile.addEventListener('blur',hide);
     });
+    box._setOpen=setOpen;
+  });
+  document.addEventListener('click',function(e){
+    boxes.forEach(function(box){
+      if(box.classList.contains('open')&&!box.contains(e.target)){box._setOpen(false);}
+    });
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){boxes.forEach(function(box){if(box.classList.contains('open'))box._setOpen(false);});}
   });
 })();
 </script>
